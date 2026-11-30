@@ -118,6 +118,117 @@ def add_resource_to_resources_md(
         log.warning("RESOURCES.md not found")
         return False
 
+STAGE_SECTIONS = {
+    "cross-journey": ("## Cross-journey", "Cross-journey"),
+    "chat": ("## Stage 1", "Stage 1 · Chat"),
+    "first-party": ("## Stage 2", "Stage 2 · First-party agents"),
+    "cowork": ("## Stage 3", "Stage 3 · Cowork"),
+    "agent-builder": ("## Stage 4", "Stage 4 · Agent Builder"),
+    "autopilots": ("## Stage 5", "Stage 5 · Autopilots"),
+    "studio": ("## Stage 6", "Stage 6 · Copilot Studio"),
+    "foundry": ("## Stage 7", "Stage 7 · Foundry"),
+    "governance": ("## Governance", "Governance & IT"),
+}
+
+# Title keywords → stage, checked in order (most specific first). Used when the Watcher's
+# category is the feed-level default ("cross-journey"), e.g. every M365 Roadmap item.
+TITLE_STAGE_RULES = [
+    (r"copilot studio|agent flow|power automate|power apps|power pages|dataverse|power platform", "studio"),
+    (r"\bfoundry\b|azure ai", "foundry"),
+    (r"autopilot|\bscout\b", "autopilots"),
+    (r"agent builder|declarative agent", "agent-builder"),
+    (r"\bcowork\b", "cowork"),
+    (r"researcher|analyst|first[- ]party agent|sales research agent|facilitator", "first-party"),
+    (r"admin center|cost management|spending polic|governance|purview|entra|intune|usage report", "governance"),
+    (r"copilot chat|microsoft 365 copilot|microsoft copilot \(microsoft 365\)|teams|outlook|word|excel|powerpoint|onenote|edge", "chat"),
+]
+
+# Dated announcements (roadmap entries, changelogs, blog posts, release notes) go into
+# "Recently announced" instead of the curated, evergreen stage tables.
+NEWS_URL_PATTERN = re.compile(
+    r"roadmap|changelog|/blog|blogs\.|techcommunity\.|release-notes|whats-new|what-s-new",
+    re.IGNORECASE,
+)
+NEWS_SECTION = "## Recently announced"
+NEWS_TABLE_HEADER = (
+    "| Added | Stage | Announcement | Why it matters | Link |\n"
+    "|-------|-------|--------------|----------------|------|"
+)
+NEWS_MAX_ROWS = 40
+
+
+def strip_signal_prefix(title: str) -> str:
+    """Drop the Watcher's emoji + 'New:'/'Changed:' prefix from an issue title."""
+    return re.sub(r"^[📡🔄]\s*(New|Changed):\s*", "", title or "").strip()
+
+
+def md_cell(text: str, limit: int | None = None) -> str:
+    """Make text safe for one Markdown table cell (no pipes, no line breaks)."""
+    text = " ".join(str(text or "").split()).replace("|", "—")
+    if limit and len(text) > limit:
+        text = text[: limit - 1].rsplit(" ", 1)[0] + "…"
+    return text
+
+
+def infer_category(category: str, title: str, affected_files: list[str]) -> str:
+    """Pick the RESOURCES.md section: specific Watcher category first, then the title."""
+    if category and category in STAGE_SECTIONS and category != "cross-journey":
+        return category
+    lowered = (title or "").lower()
+    for pattern, stage in TITLE_STAGE_RULES:
+        if re.search(pattern, lowered):
+            return stage
+    return "cross-journey"
+
+
+def link_label(url: str) -> str:
+    bare = url.split("//", 1)[-1]
+    return md_cell(bare if len(bare) <= 50 else bare[:50] + "…")
+
+
+def add_news_row(title: str, why: str, url: str, category: str, content: str) -> str:
+    """Insert a row at the top of the 'Recently announced' table, creating it if needed."""
+    stage_label = STAGE_SECTIONS.get(category, STAGE_SECTIONS["cross-journey"])[1]
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    row = (
+        f"| {today} | {stage_label} | **{md_cell(title, 110)}** | {md_cell(why, 220)} | "
+        f"[{link_label(url)}]({url}) |"
+    )
+    if NEWS_SECTION not in content:
+        block = (
+            f"\n---\n\n{NEWS_SECTION}\n\n"
+            "Dated announcements picked up by the site's Watcher automation, newest first. Each one is\n"
+            "Microsoft-direct; stage pages and the curated tables above get updated when an item changes\n"
+            "how a stage works.\n\n"
+            f"{NEWS_TABLE_HEADER}\n{row}\n"
+        )
+        return content.rstrip("\n") + "\n" + block
+    header_end = content.index(NEWS_TABLE_HEADER, content.index(NEWS_SECTION)) + len(NEWS_TABLE_HEADER)
+    content = content[:header_end] + "\n" + row + content[header_end:]
+    # Keep the table bounded: drop the oldest rows beyond NEWS_MAX_ROWS.
+    section_start = content.index(NEWS_SECTION)
+    lines = content[section_start:].split("\n")
+    table_rows = [i for i, l in enumerate(lines) if l.startswith("| 20")]
+    for i in reversed(table_rows[NEWS_MAX_ROWS:]):
+        del lines[i]
+    return content[:section_start] + "\n".join(lines)
+
+
+def add_resource_to_resources_md(
+    title: str,
+    description: str,
+    url: str,
+    category: str,
+) -> bool:
+    """
+    Add a new resource link to RESOURCES.md. Dated announcements go into the
+    'Recently announced' table; evergreen resources go into their stage table.
+    Returns True if the file was modified.
+    """
+    if not RESOURCES_FILE.exists():
+        log.warning("RESOURCES.md not found")
+        return False
+
     content = RESOURCES_FILE.read_text(encoding="utf-8")
 
     # Check if URL already exists
@@ -125,25 +236,19 @@ def add_resource_to_resources_md(
         log.info(f"  URL already in RESOURCES.md — skipping")
         return False
 
-    # Map category to section header
-    section_map = {
-        "cross-journey": "## Cross-journey",
-        "chat": "## Stage 1",
-        "first-party": "## Stage 2",
-        "cowork": "## Stage 3",
-        "agent-builder": "## Stage 4",
-        "autopilots": "## Stage 5",
-        "studio": "## Stage 6",
-        "foundry": "## Stage 7",
-    }
+    if NEWS_URL_PATTERN.search(url):
+        content = add_news_row(title, description, url, category, content)
+        RESOURCES_FILE.write_text(content, encoding="utf-8")
+        log.info(f"  Added to RESOURCES.md → {NEWS_SECTION} ({category})")
+        return True
 
-    target_section = section_map.get(category, "## Cross-journey")
+    target_section = STAGE_SECTIONS.get(category, STAGE_SECTIONS["cross-journey"])[0]
 
     # Find the section and its table
     section_pattern = re.escape(target_section)
     # Find the last row of the table in this section (before the next --- or ## heading)
     match = re.search(
-        rf"({section_pattern}[^\n]*\n.*?\|[^\n]+\|[^\n]+\|[^\n]+\|)\s*(\n---|\n##|\Z)",
+        rf"({section_pattern}[^\n]*\n.*?\|[^\n]+\|[^\n]+\|[^\n]+\|)\s*(\n---|\n##|\n\*\*|\Z)",
         content,
         re.DOTALL,
     )
@@ -153,7 +258,7 @@ def add_resource_to_resources_md(
         return False
 
     # Build the new row matching existing format
-    new_row = f"\n| **{title}** | {description} | [{url.split('//')[1][:50]}...]({url}) |"
+    new_row = f"\n| **{md_cell(title, 110)}** | {md_cell(description, 160)} | [{link_label(url)}]({url}) |"
 
     # Insert after the last table row
     insert_pos = match.end(1)
@@ -226,8 +331,10 @@ def create_pr(
     body: str,
     issue_number: int,
     dry_run: bool = False,
+    closes: list[int] | None = None,
 ) -> str | None:
     """Create a PR with proper labels. Returns PR URL or None."""
+    closes = closes or [issue_number]
     if dry_run:
         log.info(f"  [DRY RUN] Would create PR: {title}")
         return "https://github.com/dry-run"
@@ -244,7 +351,7 @@ def create_pr(
         return None
 
     subprocess.run(
-        ["git", "commit", "-m", f"fix: {title}\n\nCloses #{issue_number}"],
+        ["git", "commit", "-m", f"fix: {title}\n\n" + "\n".join(f"Closes #{n}" for n in closes)],
         capture_output=True, cwd=REPO_ROOT,
     )
 
@@ -332,30 +439,13 @@ def handle_new_resource(item: dict, dry_run: bool = False) -> list[str]:
     verification = item.get("source_verified", {})
     page_title = verification.get("title", clean_title)
 
-    # Try to infer category from affected files or issue content
-    category = "cross-journey"  # default
-    for f in item.get("affected_files", []):
-        if "stage-1" in f or "chat" in f:
-            category = "chat"
-        elif "stage-2" in f or "first-party" in f:
-            category = "first-party"
-        elif "stage-3" in f or "cowork" in f:
-            category = "cowork"
-        elif "stage-4" in f or "agent-builder" in f:
-            category = "agent-builder"
-        elif "stage-5" in f or "autopilot" in f:
-            category = "autopilots"
-        elif "stage-6" in f or "studio" in f:
-            category = "studio"
-        elif "stage-7" in f or "foundry" in f:
-            category = "foundry"
-        if category != "cross-journey":
-            break
+    category = infer_category(item.get("category", ""), clean_title, item.get("affected_files", []))
+    description = item.get("why") or f"Official Microsoft resource — {page_title[:80]}"
 
     modified = []
     if add_resource_to_resources_md(
         title=clean_title,
-        description=f"Official Microsoft resource — {page_title[:80]}",
+        description=description,
         url=source_url,
         category=category,
     ):
@@ -433,6 +523,89 @@ def handle_accuracy_risk(item: dict, dry_run: bool = False) -> list[str]:
     return modified
 
 
+def process_resource_batch(items: list[dict], retrieval_date: str, dry_run: bool) -> list[int]:
+    """Add every new-resource item to RESOURCES.md in one branch and one PR.
+
+    Issues whose link is already on the page are closed as covered, so they stop
+    occupying the per-run cap. Returns the issue numbers whose PR could not be opened.
+    """
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+    branch_name = f"reconciler/resources-{stamp}"
+    log.info(f"\n{'='*50}")
+    log.info(f"Resource batch: {len(items)} item(s) → {branch_name}")
+    if not dry_run and not create_branch(branch_name):
+        return []
+
+    added: list[dict] = []
+    for item in items:
+        log.info(f"Issue #{item['issue_number']}: {item['issue_title'][:70]}")
+        if handle_new_resource(item, dry_run=dry_run):
+            added.append(item)
+        elif not dry_run:
+            subprocess.run(
+                ["gh", "issue", "close", str(item["issue_number"]), "--reason", "completed",
+                 "--comment", "The Reconciler found this link already listed in RESOURCES.md — closing as covered."],
+                capture_output=True, timeout=30, cwd=REPO_ROOT,
+            )
+
+    def back_to_default() -> None:
+        if not dry_run:
+            subprocess.run(["git", "checkout", "--", "."], capture_output=True, cwd=REPO_ROOT)
+            subprocess.run(["git", "checkout", "-"], capture_output=True, cwd=REPO_ROOT)
+
+    if not added:
+        log.info("  No new links to add — no PR")
+        back_to_default()
+        return []
+
+    if not dry_run and not run_quality_checks():
+        log.error("  Quality checks failed — reverting the batch")
+        back_to_default()
+        return [i["issue_number"] for i in added]
+
+    numbers = [i["issue_number"] for i in added]
+    rows = "\n".join(
+        f"| #{i['issue_number']} | {md_cell(strip_signal_prefix(i['issue_title']), 90)} | "
+        f"{infer_category(i.get('category', ''), i['issue_title'], i.get('affected_files', []))} | "
+        f"{i['source_url']} | {retrieval_date} |"
+        for i in added
+    )
+    body = f"""## What changed
+
+Added {len(added)} official Microsoft link(s) to `docs/RESOURCES.md`. Dated announcements (roadmap,
+changelog, blog, release notes) go into **Recently announced**; evergreen resources go into their stage table.
+
+| Issue | Item | Section | Source | Retrieved |
+|-------|------|---------|--------|-----------|
+{rows}
+
+## Backlog issues
+
+{chr(10).join(f'Closes #{n}' for n in numbers)}
+
+---
+*Generated by the Reconciler automation. See `automation/README.md` for pipeline docs.*
+"""
+    pr_url = create_pr(
+        branch=branch_name,
+        title=f"[Reconciler] Add {len(added)} new Microsoft resource link(s)",
+        body=body,
+        issue_number=numbers[0],
+        dry_run=dry_run,
+        closes=numbers,
+    )
+    if pr_url and not dry_run:
+        for n in numbers:
+            subprocess.run(
+                ["gh", "issue", "edit", str(n), "--add-label", "intel:in-progress",
+                 "--remove-label", "intel:triage,intel:ready"],
+                capture_output=True, timeout=15, cwd=REPO_ROOT,
+            )
+    if not dry_run:
+        subprocess.run(["git", "checkout", "-"], capture_output=True, cwd=REPO_ROOT)
+    return [] if (pr_url or dry_run) else numbers
+
+
 def main():
     parser = argparse.ArgumentParser(description="Reconciler edit & PR step")
     parser.add_argument("--dry-run", action="store_true")
@@ -446,6 +619,13 @@ def main():
     log.info(f"Processing {len(workplan)} workplan items")
     retrieval_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     pr_failures: list[int] = []
+
+    # New-resource items all edit docs/RESOURCES.md, so one PR per issue made every PR after
+    # the first conflict. Batch them into a single PR per run instead.
+    resource_items = [i for i in workplan if i["issue_type"] == "new-resource"]
+    workplan = [i for i in workplan if i["issue_type"] != "new-resource"]
+    if resource_items:
+        pr_failures += process_resource_batch(resource_items, retrieval_date, args.dry_run)
 
     for item in workplan:
         issue_number = item["issue_number"]

@@ -65,6 +65,18 @@ def query_issues(label: str, limit: int = 10) -> list[dict]:
     return json.loads(result.stdout)
 
 
+def extract_field(body: str, field: str) -> str:
+    """Read a value from the Watcher's Signal table, e.g. '| **Category** | studio |'."""
+    match = re.search(rf"\|\s*\*\*{re.escape(field)}\*\*\s*\|\s*([^|\n]+?)\s*\|", body or "")
+    return match.group(1).strip() if match else ""
+
+
+def extract_why(body: str) -> str:
+    """Return the Watcher's 'Why it matters' paragraph as one line."""
+    match = re.search(r"## Why it matters\s+(.*?)\s*(?:\n## |\Z)", body or "", re.DOTALL)
+    return " ".join(match.group(1).split()) if match else ""
+
+
 def extract_source_url(body: str) -> str | None:
     """Extract the source citation URL from an issue body."""
     # Look for URL in the Source citation table
@@ -213,8 +225,8 @@ def main():
     log.info(f"Reconciler select step — max issues: {args.max_issues}")
 
     # Query accuracy-risk and new-resource issues
-    accuracy_issues = query_issues("intel:accuracy-risk")
-    resource_issues = query_issues("intel:new-resource")
+    accuracy_issues = query_issues("intel:accuracy-risk", limit=100)
+    resource_issues = query_issues("intel:new-resource", limit=100)
 
     # Filter out issues already in-progress or done
     # needs-human-review = Reconciler already verified it and handed it to a person
@@ -284,6 +296,8 @@ def main():
             "source_url": source_url,
             "source_verified": verification,
             "affected_files": affected_files,
+            "category": extract_field(issue.get("body", ""), "Category"),
+            "why": extract_why(issue.get("body", "")),
             "priority": get_priority_sort_key(issue),
         })
 
