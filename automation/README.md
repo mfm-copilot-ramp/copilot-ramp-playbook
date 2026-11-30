@@ -112,7 +112,17 @@ See `.github/labels.yml` for the full definitions and colors.
 - **PRs need a repo setting.** Reconciler and Author open PRs with the workflow `GITHUB_TOKEN`, which
   only works when *Settings → Actions → General → Allow GitHub Actions to create and approve pull
   requests* is on. If it's off, the run fails (red) and deletes the branch it pushed, so the item is
-  retried next run instead of being silently skipped.
+  retried next run instead of being silently skipped. The setting must be on at **both** the
+  organization (`mfm-copilot-ramp`) and the repository; the org setting overrides the repo one.
+- **New-resource links ship as one batched PR per run.** Every new-resource item edits
+  `docs/RESOURCES.md`, so one PR per issue made each later PR conflict. Dated announcements (roadmap,
+  changelog, blog, release-notes URLs) go into the **Recently announced** table (newest first, capped
+  at 40 rows) so the curated stage tables stay evergreen; other links go into their stage table. The
+  section comes from the issue's Category when it's specific, else from product names in the title.
+  The "What it is" text is the Watcher's *Why it matters* summary. Issues whose link is already
+  listed are closed as covered so they stop using the per-run cap.
+- **Builds don't dirty `docs/path-catalog.json`.** The generator only rewrites it when the catalog
+  content changes, so automation PRs no longer carry a timestamp-only edit.
 - **Accuracy-risk issues get one verification comment.** The Reconciler comments once, then adds
   `needs-human-review` and stops picking the issue up. Remove the label to have it re-checked.
 - **Author skips issues it can't place on a stage.** Stage comes from the issue's Category, then

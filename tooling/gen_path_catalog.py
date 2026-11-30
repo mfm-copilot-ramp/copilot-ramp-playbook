@@ -193,6 +193,17 @@ def main() -> None:
         "items": scan_walkthroughs() + scan_solutions(),
         "external": EXTERNAL,
     }
+    # Only rewrite when the catalog content changes. Rewriting just to bump "generated" made every
+    # build dirty the file, so each automation PR carried a timestamp edit and conflicted with the next.
+    try:
+        previous = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = None
+    if previous and {k: v for k, v in previous.items() if k != "generated"} == {
+        k: v for k, v in catalog.items() if k != "generated"
+    }:
+        print(f"path-catalog.json: unchanged ({len(catalog['items'])} internal + {len(catalog['external'])} external)")
+        return
     OUT.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"path-catalog.json: {len(catalog['items'])} internal + {len(catalog['external'])} external")
 
