@@ -12,7 +12,19 @@ const here = dirname(fileURLToPath(import.meta.url));
 const jsDir = join(here, "..", "docs", "javascripts");
 const tests = readdirSync(jsDir).filter((f) => f.endsWith(".test.js")).sort();
 
-let failed = 0;
+// Syntax-check every shipped script first: UI-only files (e.g. credit-estimator.js) have no
+// test suite, so a broken string there would otherwise reach the live site unnoticed.
+let syntaxFailed = 0;
+for (const f of readdirSync(jsDir).filter((f) => f.endsWith(".js") && !f.endsWith(".test.js")).sort()) {
+  const res = spawnSync(process.execPath, ["--check", join(jsDir, f)], { encoding: "utf8" });
+  if (res.status !== 0) {
+    syntaxFailed++;
+    console.log(`\u2717 SYNTAX ${f}\n${(res.stderr || "").split("\n").slice(0, 5).join("\n")}`);
+  }
+}
+console.log(syntaxFailed ? `${syntaxFailed} script(s) failed the syntax check\n` : "\u2713 ok    syntax check of all docs/javascripts/*.js\n");
+
+let failed = syntaxFailed;
 for (const t of tests) {
   const res = spawnSync(process.execPath, [join(jsDir, t)], { encoding: "utf8" });
   const out = (res.stdout || "") + (res.stderr || "");

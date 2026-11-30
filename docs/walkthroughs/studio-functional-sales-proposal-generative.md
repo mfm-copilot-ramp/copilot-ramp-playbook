@@ -1,10 +1,10 @@
 ---
-title: "Sales: Autonomous proposal and RFP drafting on the GitHub Copilot harness"
+title: "Sales: Autonomous proposal and RFP drafting on the Microsoft Copilot harness"
 description: Build an agentic proposal assistant that assembles RFP answers and proposal sections from approved sales content and cited sources.
 stage: studio
 harness: github-copilot
 roles: [maker, champion, manager]
-tags: [copilot-studio, sales, proposal, rfp, content-assembly, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, sales, proposal, rfp, content-assembly, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Sales: Autonomous proposal and RFP drafting on the GitHub Copilot harness
+# Sales: Autonomous proposal and RFP drafting on the Microsoft Copilot harness
 
 > Give reps an agent that plans the proposal task, finds approved content, drafts the response, cites sources, and refuses out-of-scope deal terms.
 
 **Stage:** Copilot Studio · **For:** Maker, Champion, Manager · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -35,7 +35,7 @@ updated: 2026-08-14
 
 Use this when proposal and RFP work is more than a lookup. A rep may ask for a security RFP answer, a case study for a specific industry, a solution brief, and a draft section in one request. Generative orchestration lets the agent decide which approved sources to consult and how to assemble the response without you authoring separate trigger phrases for every wording.
 
-The [standard-harness version](studio-functional-sales-proposal.md) is the safer fit when you want three predictable retrieval topics. This GitHub Copilot harness version is for teams ready to pay for an agent that can plan a multi-step proposal task and recover when content is missing.
+The [standard-harness version](studio-functional-sales-proposal.md) is the safer fit when you want three predictable retrieval topics. This Microsoft Copilot harness version is for teams ready to pay for an agent that can plan a multi-step proposal task and recover when content is missing.
 
 ## What you'll need
 
@@ -50,7 +50,7 @@ The [standard-harness version](studio-functional-sales-proposal.md) is the safer
 Draft the agent's instructions before you build:
 
 ```
-Write the instructions for a Copilot Studio agent on the GitHub Copilot harness named
+Write the instructions for a Copilot Studio agent on the Microsoft Copilot harness named
 "Proposal Content Assistant" for [Company] sales reps.
 
 The agent helps reps assemble approved content for proposals and RFP responses.
@@ -69,7 +69,7 @@ This works because it fixes the content perimeter before drafting begins. The pl
 
 ### 1. Create the agent
 
-In Copilot Studio, create a new agent on the GitHub Copilot harness. In the **Build** tab, use the **instructions editor** for behavior and the **components panel** for knowledge and tools. Name it "Proposal Content Assistant" or another sales-friendly name.
+In Copilot Studio, create a new agent on the Microsoft Copilot harness. In the **Build** tab, use the **instructions editor** for behavior and the **components panel** for knowledge and tools. Name it "Proposal Content Assistant" or another sales-friendly name.
 
 ### 2. Write outcome-focused instructions
 
@@ -77,7 +77,7 @@ Adapt the prompt above into instructions. Include role, tone, boundaries, reason
 
 ### 3. Confirm generative orchestration is on
 
-Leave the GitHub Copilot harness's generative planning behavior on so the agent can combine retrieval, drafting, refusal, and escalation in one plan.
+Leave the Microsoft Copilot harness's generative planning behavior on so the agent can combine retrieval, drafting, refusal, and escalation in one plan.
 
 ### 4. Add the SharePoint knowledge source
 
@@ -112,7 +112,7 @@ tool in `tooling/screenshots/`._
 - Add CRM context from Salesforce or Dynamics so industry, stage, solution area, and deal size can shape retrieval without the rep typing everything.
 - Add an autonomous trigger only when governance is ready, such as starting a content-gap review when new unanswered RFP questions are logged.
 
-> **Learn more.** See [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+> **Learn more.** See [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 > and the [Copilot Studio hub](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) on Microsoft Learn.
 
 ## Watch out for

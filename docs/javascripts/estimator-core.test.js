@@ -65,7 +65,7 @@ var e2 = EC.computeEstimate(per2, { harness: "github-copilot", deployment: "embe
   users: 1000, licensePct: 60, interactions: 10, ghPerTask: 2 });
 ok("computeEstimate github: tasks=2500 → net == gross == 5000", near(e2.netMonthly, e2.grossMonthly) && near(e2.netMonthly, 5000));
 
-// ── GitHub Copilot harness — mid-band per-task anchors + ranges ─
+// ── Microsoft Copilot harness — mid-band per-task anchors + ranges ─
 // MS publishes only per-task RANGES by complexity (Light 100–300 · Medium 300–500 · Heavy 500+),
 // image-only. We anchor at the MID-BAND (not the ceiling) and default to MEDIUM (never complex).
 ok("GH_TIERS mid-band anchors 200/400/650", EC.GH_TIERS.simple === 200 && EC.GH_TIERS.medium === 400 && EC.GH_TIERS.complex === 650);
@@ -161,10 +161,10 @@ var impMatrix = [
   impRow({ name: "Std helpdesk", archetype: "Interactive", harness: "Standard", channel: "Chat",
            knowledge: "Documents", actionsCount: 2, systemsCount: 1, hasEscalation: "Yes",
            users: 800, interactions: 6, deployment: "Embedded", licensePct: 60 }),
-  impRow({ name: "GH deal desk", archetype: "Interactive", harness: "GitHub Copilot", channel: "Chat",
+  impRow({ name: "GH deal desk", archetype: "Interactive", harness: "Microsoft Copilot harness", channel: "Chat",
            knowledge: "Tenant graph", actionsCount: 3, systemsCount: 2, hasAI: "Yes", hasEscalation: "Yes",
            users: 300, interactions: 8, deployment: "Embedded", licensePct: 80 }),
-  impRow({ name: "GH from description", harness: "GitHub Copilot",
+  impRow({ name: "GH from description", harness: "Microsoft Copilot harness",
            description: "Agentic assistant that reasons over CRM and drafts quotes for sellers." }),
   impRow({ name: "Bad harness", archetype: "Interactive", harness: "not-a-harness", channel: "Chat",
            users: 100, interactions: 4, deployment: "Embedded", licensePct: 0 })
@@ -188,6 +188,15 @@ ok("import: GH row carries one-time build/test credits", sGh.estimate.buildTestC
 ok("import: GH via description-only also honors the Harness column",
    sGhDesc.vars.harness === "github-copilot" && sGhDesc.estimate.covered === false);
 
+(function () {
+  // Microsoft renamed the GitHub Copilot harness to the Microsoft Copilot harness (Nov 2026).
+  // Spreadsheets saved before the rename must still import onto the same key.
+  var oldName = EC.analyzeImport([IMPORT_HEADERS, impRow({ name: "Old sheet", harness: "GitHub Copilot", archetype: "Interactive", users: 10, interactions: 1 })]);
+  var shortName = EC.analyzeImport([IMPORT_HEADERS, impRow({ name: "Short", harness: "Microsoft Copilot", archetype: "Interactive", users: 10, interactions: 1 })]);
+  ok("import: legacy 'GitHub Copilot' still → github-copilot key", oldName.scenarios[0].vars.harness === "github-copilot");
+  ok("import: 'Microsoft Copilot' → github-copilot key", shortName.scenarios[0].vars.harness === "github-copilot");
+})();
+
 ok("import: unrecognized harness falls back to standard", sBad.vars.harness === "standard");
 ok("import: unrecognized harness warns",
    (sBad.warnings || []).some(function (w) { return /Unrecognized Harness/.test(w); }));
@@ -199,9 +208,9 @@ ok("MODEL_DEFAULT = claude-sonnet-4.6", EC.MODEL_DEFAULT === "claude-sonnet-4.6"
 ok("sonnet-4.6 direct rate in=0.30 out=1.5", EC.MODEL_RATES["claude-sonnet-4.6"].in === 0.30 && EC.MODEL_RATES["claude-sonnet-4.6"].out === 1.5 && EC.MODEL_RATES["claude-sonnet-4.6"].rateSource === "direct");
 ok("opus-4.6 direct rate in=0.50 out=2.5 (Deep tag)", EC.MODEL_RATES["claude-opus-4.6"].in === 0.50 && EC.MODEL_RATES["claude-opus-4.6"].out === 2.5 && EC.MODEL_RATES["claude-opus-4.6"].tag === "Deep");
 ok("gpt-4.1 is a labelled PROXY (no direct GitHub rate)", EC.MODEL_RATES["gpt-4.1"].rateSource === "proxy" && EC.MODEL_RATES["gpt-4.1"].proxyOf === "GPT-5.4");
-ok("claude-sonnet-5 is GitHub-harness-only", EC.MODEL_RATES["claude-sonnet-5"].ghHarnessOnly === true);
+ok("claude-sonnet-5 is Microsoft-Copilot-harness-only", EC.MODEL_RATES["claude-sonnet-5"].ghHarnessOnly === true);
 
-// ── Canonical GitHub-harness task model (overhead + per-turn × turns, floored) ────
+// ── Canonical Microsoft Copilot harness task model (overhead + per-turn × turns, floored) ────
 // modelTokenCredits now = ghTaskCredits.taskCredits (per-task, turns default 6, overhead 15K),
 // with tier -> payload bucket (medium -> "some" = 40K/turn).
 //   per-turn Sonnet: (15K+40K)=55K in, 5.5K out -> (55*0.30)+(5.5*1.50)=24.75 ; ×6 = 148.5
@@ -261,7 +270,7 @@ ok("comparator: legacy grounded:false → none (2)", EC.comparePlatforms({ model
 
 // ── Harness + model inference (Quick) ───────────────────────────────────────
 function harnessOf(text, extra) { return EC.inferHarness(text, extra || {}); }
-// Reasoning / multistep / big-context → GitHub Copilot harness.
+// Reasoning / multistep / big-context → Microsoft Copilot harness.
 ok("infer: 'reason over CRM and draft, multi-step' → github",
    harnessOf("An agent that reasons over CRM and email and drafts quotes across multiple steps", { orchestration: "generative", actionsCount: 3 }).harness === "github-copilot");
 ok("infer: 'read the entire operator manual and troubleshoot' → github",
@@ -319,15 +328,15 @@ ok("cmp NL: returns plain why for each axis", !!(ci1.why && ci1.why.payload && c
 var ceOut = EC.comparePlatforms(EC.inferComparatorInputs("reads a long contract, multi-step review"));
 ok("cmp NL → comparePlatforms yields a verdict", ceOut.cheaper === "m365" || ceOut.cheaper === "github");
 
-// Cache-reuse inference — the lever that lets the GitHub harness beat flat M365 events.
+// Cache-reuse inference — the lever that lets the Microsoft Copilot harness beat flat M365 events.
 var ciCache = EC.inferComparatorInputs("A Teams assistant for many quick back and forth questions over the same Microsoft 365 people, meetings, and mail — a long-running chat that reuses the same tenant context across dozens of short turns throughout the day.");
 ok("cmp NL: reuse language → high cache-hit inferred", ciCache.cacheHitPct >= 80);
 ok("cmp NL: assistant scenario → tenant grounding + many turns", ciCache.groundingType === "tenant" && ciCache.turnsBucket === "many");
 var ceCache = EC.comparePlatforms(ciCache);
-ok("cmp NL: high-cache/many-turn/tenant scenario → GitHub harness is cheaper", ceCache.cheaper === "github" && ceCache.ghcpPerJob < ceCache.m365PerJob);
+ok("cmp NL: high-cache/many-turn/tenant scenario → Microsoft Copilot harness is cheaper", ceCache.cheaper === "github" && ceCache.ghcpPerJob < ceCache.m365PerJob);
 ok("cmp NL: no reuse language → cache stays 0", EC.inferComparatorInputs("Looks up an order and creates a ServiceNow ticket").cacheHitPct === 0);
 
-// Distinct scenarios must produce DISTINCT GitHub-harness costs — no collapse onto one number.
+// Distinct scenarios must produce DISTINCT Microsoft Copilot harness costs — no collapse onto one number.
 var gIt = Math.round(EC.comparePlatforms(EC.inferComparatorInputs("An IT helpdesk agent in Teams that answers common support questions from our knowledge base and can reset passwords and create tickets in ServiceNow.")).ghcpPerJob);
 var gSales = Math.round(EC.comparePlatforms(EC.inferComparatorInputs("A sales enablement agent that drafts proposals and summarizes product docs for our sellers, grounded on our SharePoint sales library.")).ghcpPerJob);
 var gFin = Math.round(EC.comparePlatforms(EC.inferComparatorInputs("Whenever an invoice is submitted, the agent extracts the fields from the scanned document, validates them, and runs a Power Automate approval workflow.")).ghcpPerJob);

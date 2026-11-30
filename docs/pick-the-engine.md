@@ -16,7 +16,7 @@ can publish it, and how it bills. Same builder, different engines, and the right
     [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/).
 
 !!! info "Where it's heading — and the honest tradeoff"
-    Microsoft is investing most in the **GitHub Copilot harness**, and new agent capability tends to land
+    Microsoft is investing most in the **Microsoft Copilot harness**, and new agent capability tends to land
     there first. Reach for it when the job is a **complex, multi-step process** a rules script can't handle
     gracefully: it reasons through the whole goal on its own, **retries and finds another path when a step
     fails**, works directly across **Word, Excel, PowerPoint, and PDF** files, and carries context with
@@ -28,7 +28,7 @@ can publish it, and how it bills. Same builder, different engines, and the right
 
 ??? note "Updated October 2026 — what changed in the harness list"
     Microsoft's [harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
-    now lists **GitHub Copilot**, **Customer Conversation** (new — customer-facing voice and chat with
+    now lists **Microsoft Copilot** (formerly GitHub Copilot), **Customer Conversation** (new — customer-facing voice and chat with
     hand-off to a human), and **standard**. The "Copilot chat" option earlier versions of this page described
     is no longer listed as a Copilot Studio harness; to extend Microsoft 365 Copilot Chat with your own
     knowledge, start with [Agent Builder](stages/stage-4-agent-builder.md).
@@ -44,7 +44,7 @@ can publish it, and how it bills. Same builder, different engines, and the right
     <span class="eng-flag">Most autonomous</span>
     <span class="eng-ico" aria-hidden="true">🤖</span>
     <span class="eng-kicker">Autonomous reasoning</span>
-    <h3 class="eng-name">GitHub Copilot harness</h3>
+    <h3 class="eng-name">Microsoft Copilot harness</h3>
     <p class="eng-desc">Reasons through a goal on its own, step by step — retrying and finding alternative paths when things break.</p>
     <button type="button" class="eng-toggle">
       <span class="eng-caret" aria-hidden="true">▸</span><span class="eng-toggle-text">How it works</span>
@@ -124,7 +124,7 @@ The same considerations, compared across all three harnesses. Find the row that 
   <thead>
     <tr>
       <th class="eng-col-consider" scope="col">Considerations</th>
-      <th class="eng-col-accent" scope="col">GitHub Copilot harness</th>
+      <th class="eng-col-accent" scope="col">Microsoft Copilot harness</th>
       <th scope="col">Standard harness</th>
       <th scope="col">Customer Conversation harness</th>
     </tr>
@@ -188,7 +188,7 @@ The same considerations, compared across all three harnesses. Find the row that 
    are all downstream of which engine you pick — so choose for the *job*, not the default.
 2. **They bill — and are *covered* — differently.** Copilot Credits, Copilot Studio licensing, and M365
    Copilot USLs are not the same meter, and only the standard harness is covered by a Microsoft 365 Copilot
-   license (for licensed employees) — the **GitHub Copilot** and **Customer Conversation** harnesses never are. Sort out cost and
+   license (for licensed employees) — the **Microsoft Copilot** and **Customer Conversation** harnesses never are. Sort out cost and
    coverage before you scale, not after — see [Licensing & Prerequisites](prerequisites.md) and the
    [Credit Estimator](credit-estimator.md).
 

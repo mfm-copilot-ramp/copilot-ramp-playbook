@@ -1,5 +1,5 @@
 /*
- * platform-comparator.js — GitHub Copilot ⇄ M365 Copilot cost-structure comparator.
+ * platform-comparator.js — Microsoft Copilot harness ⇄ standard / M365 engine cost-structure comparator.
  *
  * Three tiers so anyone can use it:
  *   Tier 1 — describe the agent in plain English (primary entry for non-savvy users).
@@ -64,7 +64,7 @@
   function shellHtml() {
     var ex = EXAMPLES.map(function (e, i) { return '<button type="button" class="pcmp-ex" data-ex="' + i + '">' + esc(e) + "</button>"; }).join("");
     return '<div class="pcmp-card">' +
-      '<div class="pcmp-scope">Comparing two <b>Copilot Studio</b> engines (harnesses), both billed in <b>Copilot Credits</b>: the <b>GitHub Copilot harness</b> (Studio\u2019s smart, multi-step reasoning engine) vs the <b>standard / M365</b> engine. This is <b>not</b> the standalone GitHub Copilot coding tool in your IDE.</div>' +
+      '<div class="pcmp-scope">Comparing two <b>Copilot Studio</b> engines (harnesses), both billed in <b>Copilot Credits</b>: the <b>Microsoft Copilot harness</b> (Studio\u2019s smart, multi-step reasoning engine) vs the <b>standard / M365</b> engine. It was called the GitHub Copilot harness until late 2026, and it is <b>not</b> the Microsoft Copilot app your users chat in.</div>' +
       '<div class="pcmp-nl">' +
         '<label for="pcmp-nl-text"><b>Describe what the agent does</b> \u2014 in plain words</label>' +
         '<textarea id="pcmp-nl-text" rows="2" placeholder="e.g. Reads our warranty policy and works through each claim step by step"></textarea>' +
@@ -95,7 +95,7 @@
           '<div class="pcmp-chips">' + ["little", "some", "large"].map(function (b) { return chip("payload", b, pb === b, PAYLOAD_LABEL[b]); }).join("") + "</div></div>" +
         '<div class="pcmp-choice"><div class="pcmp-choice-lbl">How many back-and-forths to finish the job?</div>' +
           '<div class="pcmp-chips">' + ["one", "few", "many"].map(function (b) { return chip("turns", b, tb === b, TURNS_LABEL[b]); }).join("") + "</div></div>" +
-        '<div class="pcmp-choice"><div class="pcmp-choice-lbl">Model (on the GitHub side)</div>' +
+        '<div class="pcmp-choice"><div class="pcmp-choice-lbl">Model (on the Microsoft Copilot harness side)</div>' +
           '<select id="pcmp-model">' + modelOptions(S.model) + "</select></div>" +
         '<div class="pcmp-choice"><div class="pcmp-choice-lbl">What does the M365 side do each turn?</div>' +
           '<div class="pcmp-chips">' + GROUND_ORDER.map(function (g) { return chip("grounding", g, S.groundingType === g, GROUND_LABEL[g]); }).join("") + "</div></div>" +
@@ -108,10 +108,10 @@
           '<div class="calc-field"><label for="cmp-overhead">Harness overhead / turn</label><input type="number" min="0" step="1000" id="cmp-overhead" value="' + S.harnessOverhead + '"><div class="hint">Instructions + tools + re-sent context every agentic turn (default ~15K).</div></div>' +
           '<div class="calc-field"><label for="cmp-output">Output tokens / turn</label><input type="number" min="0" step="500" id="cmp-output" value="' + outVal + '"><div class="hint">Tokens generated per turn.</div></div>' +
           '<div class="calc-field"><label for="cmp-turns">Turns to finish the job</label><input type="number" min="1" step="1" id="cmp-turns" value="' + S.turns + '"><div class="hint">Interactions in one end-to-end task.</div></div>' +
-          '<div class="calc-field"><label for="cmp-cache">Cache-hit % (GitHub)</label><input type="number" min="0" max="100" step="5" id="cmp-cache" value="' + S.cacheHitPct + '"><div class="hint">Re-sent context served from cache (~10\u00d7 cheaper).</div></div>' +
+          '<div class="calc-field"><label for="cmp-cache">Cache-hit % (Microsoft Copilot harness)</label><input type="number" min="0" max="100" step="5" id="cmp-cache" value="' + S.cacheHitPct + '"><div class="hint">Re-sent context served from cache (~10\u00d7 cheaper).</div></div>' +
         "</div>"
       ) : "") +
-      '<p class="pcmp-foot">Directional \u2014 the <b>GitHub Copilot harness</b> meters per <b>token</b> (payload + overhead, floored to Microsoft\u2019s published Light band of 100 credits/task); the <b>standard / M365</b> engine meters per <b>event</b> (turn-driven). 1 credit = $0.01.</p>';
+      '<p class="pcmp-foot">Directional \u2014 the <b>Microsoft Copilot harness</b> meters per <b>token</b> (payload + overhead, floored to Microsoft\u2019s published Light band of 100 credits/task); the <b>standard / M365</b> engine meters per <b>event</b> (turn-driven). 1 credit = $0.01.</p>';
   }
 
   function renderBody() {
@@ -165,16 +165,16 @@
     var ghNote = "per task \u00b7 " + esc(r.modelLabel) + proxyFlag + (r.ghFloored ? ' \u00b7 <span class="pcmp-proxy">at published Light-band floor</span>' : "");
     var gapPct = Math.round(Math.abs(1 - Math.min(r.ghcpPerJob, r.m365PerJob) / Math.max(r.ghcpPerJob, r.m365PerJob)) * 100);
     var verdict = ghWin
-      ? "For this shape, the <b>GitHub Copilot harness</b> is the cheaper choice by ~" + gapPct + "% \u2014 a long, grounded back-and-forth where the standard engine\u2019s flat per-turn events (" + r.m365PerTurn + " each) stack up faster than the harness\u2019s cached token cost. This is the sweet spot for the harness: <b>many turns \u00d7 light new content each turn \u00d7 heavy M365 grounding</b>."
-      : "For this shape, the <b>standard / M365</b> engine is cheaper by ~" + gapPct + "% \u2014 the GitHub harness carries real per-task overhead. It pulls ahead only when the job runs many grounded turns while reading little <i>new</i> content each turn (high cache reuse). Use the harness when the job genuinely needs multi-step reasoning the simpler engine can\u2019t do, not just to save credits.";
+      ? "For this shape, the <b>Microsoft Copilot harness</b> is the cheaper choice by ~" + gapPct + "% \u2014 a long, grounded back-and-forth where the standard engine\u2019s flat per-turn events (" + r.m365PerTurn + " each) stack up faster than the harness\u2019s cached token cost. This is the sweet spot for the harness: <b>many turns \u00d7 light new content each turn \u00d7 heavy M365 grounding</b>."
+      : "For this shape, the <b>standard / M365</b> engine is cheaper by ~" + gapPct + "% \u2014 the Microsoft Copilot harness carries real per-task overhead. It pulls ahead only when the job runs many grounded turns while reading little <i>new</i> content each turn (high cache reuse). Use the harness when the job genuinely needs multi-step reasoning the simpler engine can\u2019t do, not just to save credits.";
     var xInfo = "";
     if (isFinite(r.crossoverPayloadTokens)) {
       var side = r.payloadPerTurn <= r.crossoverPayloadTokens ? "below" : "above";
-      xInfo = 'Per turn, one GitHub turn matches one M365 event at \u2248 <b>' + fmt(r.crossoverPayloadTokens) + " tokens read/turn</b> (plus ~" + fmt(r.harnessOverhead) + " harness overhead). This agent reads " + fmt(r.payloadPerTurn) + "/turn \u2014 <b>" + side + "</b> that line.";
+      xInfo = 'Per turn, one Microsoft Copilot harness turn matches one M365 event at \u2248 <b>' + fmt(r.crossoverPayloadTokens) + " tokens read/turn</b> (plus ~" + fmt(r.harnessOverhead) + " harness overhead). This agent reads " + fmt(r.payloadPerTurn) + "/turn \u2014 <b>" + side + "</b> that line.";
     }
     out.innerHTML =
       '<div class="pcmp-cols">' +
-        col("GitHub Copilot harness", r.ghcpPerTurn, r.ghcpPerJob, ghJobUSD, ghWin, ghNote) +
+        col("Microsoft Copilot harness", r.ghcpPerTurn, r.ghcpPerJob, ghJobUSD, ghWin, ghNote) +
         col("Standard / M365", r.m365PerTurn, r.m365PerJob, m365JobUSD, !ghWin, m365Note) +
       "</div>" +
       '<div class="pcmp-verdict">' + verdict + "</div>" +

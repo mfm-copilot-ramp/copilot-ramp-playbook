@@ -29,7 +29,7 @@ updated: 2026-06-05
 
     Want the same use case to **reason through the task on its own** — planning multi-step work, recovering
     when a step fails, and working across your files? Build the
-    **[GitHub Copilot harness version](studio-functional-engineering-oncall-generative.md)** instead. It's the autonomous engine to grow into; the
+    **[Microsoft Copilot harness version](studio-functional-engineering-oncall-generative.md)** instead. It's the autonomous engine to grow into; the
     honest tradeoff is that it bills **Copilot Credits for all usage** and a Microsoft 365 Copilot license
     never covers it. [Compare the engines](../pick-the-engine.md) · [estimate the net cost](../credit-estimator.md).
 

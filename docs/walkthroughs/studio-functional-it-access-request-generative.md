@@ -1,10 +1,10 @@
 ---
-title: "IT: Autonomous access-request handling on the GitHub Copilot harness"
+title: "IT: Autonomous access-request handling on the Microsoft Copilot harness"
 description: Build an access-request agent that validates software, hardware, and permissions requests, collects fields, and creates ITSM tickets.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin, champion]
-tags: [copilot-studio, it, access-request, software, hardware, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, it, access-request, software, hardware, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 4–5 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# IT: Autonomous access-request handling on the GitHub Copilot harness
+# IT: Autonomous access-request handling on the Microsoft Copilot harness
 
 > Turn software, hardware, and permissions requests into validated, complete ITSM tickets without scripting every request path.
 
 **Stage:** Copilot Studio · **For:** Maker, IT Admin, Champion · **Level:** Intermediate · **Time:** 4–5 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -34,7 +34,7 @@ updated: 2026-08-14
 ## When to use this
 
 Use this when employees ask for software, hardware, or system access in inconsistent ways and IT receives
-incomplete tickets. The GitHub Copilot harness helps when the agent has to interpret the request, check an
+incomplete tickets. The Microsoft Copilot harness helps when the agent has to interpret the request, check an
 approved list or policy, collect different fields by request type, and decide whether approval or a standard
 ticket path applies.
 
@@ -57,7 +57,7 @@ software, hardware, and permissions topics.
 Use this to draft the agent's instructions before you build:
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness.
 
 Use case: handle IT access requests for [Company Name].
 The agent must:
@@ -75,14 +75,14 @@ and response format. The agent can handle varied phrasing without authored trigg
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent. On the
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent. On the
    **Build** tab, use the **instructions editor** for the access-request operating model and the **components
    panel** for knowledge, tools, and triggers.
 2. **Write the instructions around validation.** Define the agent's role, helpful IT-service tone, and
    boundaries: it validates requests before creating tickets, never bypasses manager approval, and explains
    the non-standard path when a request is not approved. Include the reasoning steps: classify request type,
    check policy, collect required fields, decide approval needs, create ticket, and confirm the ticket number.
-3. **Confirm generative orchestration is on.** The GitHub Copilot harness uses generative orchestration so the
+3. **Confirm generative orchestration is on.** The Microsoft Copilot harness uses generative orchestration so the
    planner selects the right policy, fields, and action per request. Do not author trigger phrases for
    "software," "hardware," or "permissions"; describe when to use each knowledge source and the ITSM ticket
    action in the instructions.
@@ -144,5 +144,5 @@ security and governance tier.
 - [Pick the engine for the job](../pick-the-engine.md)
 - [IT Access Request Agent solution template](../solutions/it-access-request-agent.md)
 - [Stage 6 · Copilot Studio](../stages/stage-6-studio.md)
-- [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+- [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 - [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)

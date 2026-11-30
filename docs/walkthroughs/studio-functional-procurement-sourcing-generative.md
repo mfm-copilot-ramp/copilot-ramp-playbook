@@ -1,10 +1,10 @@
 ---
-title: "Procurement: Autonomous sourcing intake on the GitHub Copilot harness"
+title: "Procurement: Autonomous sourcing intake on the Microsoft Copilot harness"
 description: Build a sourcing intake agent that shortlists preferred vendors, checks policy gates, and opens compliant requisitions with generative planning.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin]
-tags: [copilot-studio, procurement, sourcing, vendors, policy, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, procurement, sourcing, vendors, policy, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Procurement: Autonomous sourcing intake on the GitHub Copilot harness
+# Procurement: Autonomous sourcing intake on the Microsoft Copilot harness
 
 > Let the planner turn a purchase request into preferred vendors, policy gates, approval routing, and a requisition draft.
 
 **Stage:** Copilot Studio · **For:** Maker, IT Admin · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -51,7 +51,7 @@ That multi-step judgment is where generative orchestration helps. The planner ca
 Run this in Copilot Chat before you build. It drafts instructions that keep the agent in the preparation-and-routing lane, not the approval lane.
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness named "Sourcing Assistant" that turns purchase requests into compliant sourcing intake.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness named "Sourcing Assistant" that turns purchase requests into compliant sourcing intake.
 
 Use these specifics:
 - Knowledge: [preferred-supplier list with contract status by category], [procurement policy], [approval matrix], and [category guide / standard-items catalog].
@@ -71,7 +71,7 @@ This works because it states the policy boundary and the gates the planner must 
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent named something like "Sourcing Assistant." On the **Build** tab, use the **instructions editor** for the operating instructions and the **components panel** for knowledge, tools, and triggers.
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent named something like "Sourcing Assistant." On the **Build** tab, use the **instructions editor** for the operating instructions and the **components panel** for knowledge, tools, and triggers.
 2. **Write the instructions around sourcing outcomes.** Set the role, tone, and hard boundaries: the agent prepares and routes requests; it never approves, signs, commits spend, or negotiates. List the reasoning steps: capture intake, identify category, prefer standard catalog items, shortlist approved vendors, apply policy gates, route approvals, and open the requisition only after confirmation.
 3. **Confirm generative orchestration is on.** Keep generative orchestration enabled so the agent plans across policy, supplier, and approval knowledge. Do not add trigger phrases for vendor or policy paths; describe when each component should be used.
 4. **Add the procurement knowledge.** Add the preferred-supplier list, procurement policy, category guide, and approval matrix from the components panel. In the Test pane, ask for a vendor shortlist in a known category and confirm the agent returns preferred vendors with fit reasons and contract status.
@@ -92,7 +92,7 @@ tool in `tooling/screenshots/`._
 - **Log sourcing demand.** Store category, vendor, and policy-gate outcomes for spend analytics and contract-coverage gaps.
 - **Add autonomous intake later.** Once the manual pilot is reliable, trigger the agent from a procurement form submission.
 
-> **Learn more.** See [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+> **Learn more.** See [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 > and the [Copilot Studio hub](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) on Microsoft Learn.
 
 ## Watch out for

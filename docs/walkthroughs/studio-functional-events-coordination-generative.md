@@ -1,10 +1,10 @@
 ---
-title: "Workplace: Plan an internal event end to end on the GitHub Copilot harness"
+title: "Workplace: Plan an internal event end to end on the Microsoft Copilot harness"
 description: Build an event coordinator that plans logistics, checks policy, proposes rooms and catering, and drafts comms using generative orchestration.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin]
-tags: [copilot-studio, events, workplace, operations, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, events, workplace, operations, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Workplace: Plan an internal event end to end on the GitHub Copilot harness
+# Workplace: Plan an internal event end to end on the Microsoft Copilot harness
 
 > Turn an internal event request into a policy-safe plan, approved booking steps, and ready-to-send attendee comms without authoring every branch.
 
 **Stage:** Copilot Studio · **For:** Workplace & operations teams, EAs, event organisers · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -35,7 +35,7 @@ updated: 2026-08-14
 
 Reach for this when internal event planning changes every time: the headcount shifts, the room depends on
 AV and accessibility needs, catering depends on diet and budget, and approvals depend on the event type. The
-GitHub Copilot harness is useful because the agent can reason across the event policy, room catalog, vendor
+Microsoft Copilot harness is useful because the agent can reason across the event policy, room catalog, vendor
 list, and comms templates instead of following one fixed topic path.
 
 The use case is the same as the standard-harness event agent: produce the logistics checklist, recommend and
@@ -57,7 +57,7 @@ for each event request.
 Use this to draft the agent's instructions before you build:
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness.
 
 Use case: plan internal events end to end for [Company Name].
 The agent must:
@@ -74,14 +74,14 @@ format. The planner can choose the path without you authoring topics or trigger 
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent. On the
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent. On the
    **Build** tab, use the **instructions editor** for the agent brief and the **components panel** for
    knowledge, tools, and triggers.
 2. **Write the instructions as the process owner.** Define the agent's role, tone, and boundaries: it plans
    internal events, keeps organisers inside policy, never confirms a room or catering order without approval,
    and never exceeds the budget band without routing for approval. Include the reasoning steps: collect event
    details, check policy, match room and catering options, draft comms, then prepare booking actions.
-3. **Confirm generative orchestration is on.** The GitHub Copilot harness uses generative orchestration so the
+3. **Confirm generative orchestration is on.** The Microsoft Copilot harness uses generative orchestration so the
    planner reads the organiser's intent, selects knowledge and tools, and runs a multi-step plan. Do not
    author trigger phrases for "event planning," "catering," or "room booking"; describe when each tool should
    be used in the instructions.
@@ -144,5 +144,5 @@ same pattern into Foundry.
 - [Pick the engine for the job](../pick-the-engine.md)
 - [Event Coordination Agent solution template](../solutions/event-coordination-agent.md)
 - [Stage 6 · Copilot Studio](../stages/stage-6-studio.md)
-- [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+- [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 - [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)

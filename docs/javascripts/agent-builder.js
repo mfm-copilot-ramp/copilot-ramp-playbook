@@ -53,7 +53,7 @@
   }
   function workIqNote(exp) {
     return exp === "new"
-      ? 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files) instead of one-off connectors. <strong>Not pre-wired on the GitHub Copilot harness</strong> \u2014 checking this adds a NEXT-STEPS reminder to switch Work&nbsp;IQ on in the portal (Knowledge &rarr; Work&nbsp;IQ) after import. Bills ~10 credits per response. Want it pre-wired now? Use the <strong>standard harness</strong>.'
+      ? 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files) instead of one-off connectors. <strong>Not pre-wired on the Microsoft Copilot harness</strong> \u2014 checking this adds a NEXT-STEPS reminder to switch Work&nbsp;IQ on in the portal (Knowledge &rarr; Work&nbsp;IQ) after import. Bills ~10 credits per response. Want it pre-wired now? Use the <strong>standard harness</strong>.'
       : 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files). Emitted as <strong>wired-in</strong> Work&nbsp;IQ tools on the standard harness. Bills ~10 credits per response.';
   }
   // Read which detected items the user unchecked (keep=checked), to prune the package.
@@ -175,7 +175,7 @@
   // ── Tier 2: editable preview ───────────────────────────────────────────────
   function bodyHtml(p) {
     var newExp = S.experience === "new";
-    var harnessName = newExp ? "GitHub Copilot harness" : "Standard harness";
+    var harnessName = newExp ? "Microsoft Copilot harness" : "Standard harness";
     var conns = p.connectors || [];
     var know = p.knowledge || [];
     var caps = p.capabilities || [];
@@ -230,7 +230,7 @@
           '<input type="text" id="ab-name" value="' + esc(p.name || "") + '"></div>' +
         '<div class="ab-field"><label>Harness (engine)</label>' +
           '<div class="ab-harness" role="tablist">' +
-            '<button type="button" class="ab-harness-opt' + (newExp ? " on" : "") + '" data-exp="new">GitHub Copilot harness</button>' +
+            '<button type="button" class="ab-harness-opt' + (newExp ? " on" : "") + '" data-exp="new">Microsoft Copilot harness</button>' +
             '<button type="button" class="ab-harness-opt' + (!newExp ? " on" : "") + '" data-exp="classic">Standard harness</button>' +
           "</div>" +
           '<div class="ab-sub">' + (newExp ? "Instruction-driven, generative orchestration \u2014 reasoning &amp; multi-step work." : "Topics + rules \u2014 predictable Q&amp;A / single actions.") + "</div>" +
@@ -259,9 +259,9 @@
 
       // Skills (reusable named instruction modules) — parity with the Quick-mode exporter.
       '<div class="ab-field">' +
-        '<label for="ab-skills">Skills <span class="ab-tag">GitHub Copilot harness</span></label>' +
+        '<label for="ab-skills">Skills <span class="ab-tag">Microsoft Copilot harness</span></label>' +
         '<textarea id="ab-skills" rows="2" class="ab-skills" placeholder="One skill per line \u2014 e.g. Meeting brief formatter: turns gathered context into an executive brief">' + esc(S.skills) + "</textarea>" +
-        '<div class="ab-sub">Reusable, named instruction modules the agent invokes by name. Format each line <code>Name: what it does</code>. Emitted as editable <strong>Skills</strong> on GitHub Copilot harness agents (the standard harness gets a switch note).</div>' +
+        '<div class="ab-sub">Reusable, named instruction modules the agent invokes by name. Format each line <code>Name: what it does</code>. Emitted as editable <strong>Skills</strong> on Microsoft Copilot harness agents (the standard harness gets a switch note).</div>' +
       "</div>" +
 
       '<div class="ab-meta"><span><strong>Type:</strong> ' + (p.archetype === "autonomous" ? "Autonomous (triggered)" : "Interactive (chat)") + "</span>" +
@@ -300,7 +300,7 @@
     S.vars = null; S.outline = null; S.systems = null;
     S.addConnectors = []; S.name = ""; S.instructions = ""; S.workIQ = null; S.knowledgeSites = {};
     ensureAnalysis();
-    // Recommend the harness the estimator would: GitHub harness for generative/agentic work.
+    // Recommend the harness the estimator would: Microsoft Copilot harness for generative/agentic work.
     var v = S.vars || {};
     S.experience = (v.orchestration === "generative" || v.hasAI || (v.actionsCount || 0) >= 2) ? "new" : "classic";
     renderPreview(true);
@@ -376,7 +376,7 @@
       var nRemoved = (ex.connectors || []).length + (ex.knowledge || []).length + (ex.capabilities || []).length;
       var ok = downloadBlob(pkg.bytes, pkg.filename, "application/zip");
       status(ok
-        ? "Downloaded " + pkg.filename + " (" + (S.experience === "new" ? "GitHub Copilot harness" : "standard harness") + (nRemoved ? ", " + nRemoved + " removed" : "") + ") \u2014 import it into Copilot Studio."
+        ? "Downloaded " + pkg.filename + " (" + (S.experience === "new" ? "Microsoft Copilot harness" : "standard harness") + (nRemoved ? ", " + nRemoved + " removed" : "") + ") \u2014 import it into Copilot Studio."
         : "Your browser blocked the download.", !ok);
     } catch (e) { status("Couldn\u2019t build the package: " + (e && e.message ? e.message : e), true); }
   }
@@ -396,7 +396,7 @@
     var a = EC.analyzeText(S.desc || "");
     var lines = [];
     lines.push("# " + (S.name || p.name || "Agent"));
-    lines.push("Harness: " + (newExp ? "GitHub Copilot harness (generative orchestration)" : "Standard harness (topics + rules)"));
+    lines.push("Harness: " + (newExp ? "Microsoft Copilot harness (generative orchestration)" : "Standard harness (topics + rules)"));
     lines.push("Type: " + (p.archetype === "autonomous" ? "Autonomous (triggered)" : "Interactive (chat)"));
     if (workIqEffective(a.vars || {})) lines.push("Grounding: Microsoft 365 Work IQ (tenant graph)");
     lines.push("");

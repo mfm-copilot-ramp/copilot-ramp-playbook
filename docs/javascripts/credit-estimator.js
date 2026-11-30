@@ -212,9 +212,9 @@
         '<div class="calc-field"><label>Harness (engine)</label>' +
           '<div class="deploy-toggle" id="' + p + '-harness-toggle">' +
             '<button type="button" class="deploy-btn' + (scale.harness === "github-copilot" || scale.harness === "chat" ? "" : " active") + '" id="' + p + '-harness-standard" data-harness="standard" onclick="emSetHarness(\'' + p + '\',\'standard\')">Standard</button>' +
-            '<button type="button" class="deploy-btn' + (scale.harness === "github-copilot" ? " active" : "") + '" id="' + p + '-harness-github" data-harness="github-copilot" onclick="emSetHarness(\'' + p + '\',\'github-copilot\')">GitHub Copilot</button>' +
+            '<button type="button" class="deploy-btn' + (scale.harness === "github-copilot" ? " active" : "") + '" id="' + p + '-harness-github" data-harness="github-copilot" onclick="emSetHarness(\'' + p + '\',\'github-copilot\')">Microsoft Copilot</button>' +
             '<button type="button" class="deploy-btn' + (scale.harness === "chat" ? " active" : "") + '" id="' + p + '-harness-chat" data-harness="chat" onclick="emSetHarness(\'' + p + '\',\'chat\')">M365 Copilot agent</button>' +
-          '</div><div class="hint">GitHub Copilot harness is never zero-rated — net billable = gross.</div></div>' +
+          '</div><div class="hint">Microsoft Copilot harness is never zero-rated — net billable = gross.</div></div>' +
       '</div>';
   }
 
@@ -356,14 +356,14 @@
     var grossSplit = escSplit(effAvgPer, grossBilled * scale.interactions, st.escalation || 0, escCredits);
     var grossMonthly = grossSplit.blendMonthly;
     var buildTest = scale.harness === "github-copilot" ? Math.round(EC.GH_DEFAULTS.buildRuns * effAvgPer) : 0;
-    var hName = scale.harness === "github-copilot" ? "GitHub Copilot harness"
+    var hName = scale.harness === "github-copilot" ? "Microsoft Copilot harness"
       : scale.harness === "chat" ? "M365 Copilot agent" : "Standard harness";
     var covHtml;
     if (scale.harness === "github-copilot") {
       covHtml = "<strong>" + hName + " — never license-covered.</strong> \u2248 <strong>" + fmtDec(effAvgPer) + "</strong> credits/task. Microsoft publishes per-task ranges by complexity (Light 100–300 · Medium 300–500 · Heavy &gt;500) — this defaults to the Heavy anchor; tune the tier in the Detailed estimator. Net billable = gross = <strong>" + fmt(grossMonthly) + "</strong> credits / month. One-time build &amp; test \u2248 <strong>" + fmt(buildTest) + "</strong> credits.";
     } else if (scale.deployment === "embedded" && grossMonthly - monthly > 0.5) {
       var covPct = grossMonthly > 0 ? Math.round((1 - monthly / grossMonthly) * 100) : 0;
-      covHtml = "<strong>" + hName + " — covered in M365 channels.</strong> Gross <strong>" + fmt(grossMonthly) + "</strong> \u2192 net billable <strong>" + fmt(monthly) + "</strong> credits / month (" + covPct + "% zero-rated). On the GitHub Copilot harness, or standalone, you would pay the full " + fmt(grossMonthly) + ".";
+      covHtml = "<strong>" + hName + " — covered in M365 channels.</strong> Gross <strong>" + fmt(grossMonthly) + "</strong> \u2192 net billable <strong>" + fmt(monthly) + "</strong> credits / month (" + covPct + "% zero-rated). On the Microsoft Copilot harness, or standalone, you would pay the full " + fmt(grossMonthly) + ".";
     } else {
       covHtml = "<strong>" + hName + ".</strong> No license coverage applies here \u2014 net billable = gross = <strong>" + fmt(grossMonthly) + "</strong> credits / month.";
     }
@@ -432,7 +432,7 @@
       document.querySelectorAll("#escalation-tbody tr:not(.section-divider-row)").forEach(function (tr) { tr.remove(); });
       escProfile.forEach(function (r) { window.addRow(r.name, r.uses, r.credits, true); });
     }
-    // Carry the HARNESS (and, for the GitHub Copilot harness, the model + per-turn build-up)
+    // Carry the HARNESS (and, for the Microsoft Copilot harness, the model + per-turn build-up)
     // so a Quick / Solution estimate opens in Detailed on the SAME engine it was priced on.
     var seedHarness = (scale && scale.harness) || "standard";
     if (typeof window.setHarnessMode === "function") window.setHarnessMode(seedHarness);
@@ -455,7 +455,7 @@
     if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  // Copy the harness (and, for the GitHub Copilot harness, the model + per-turn build-up)
+  // Copy the harness (and, for the Microsoft Copilot harness, the model + per-turn build-up)
   // onto a Detailed handoff `scale`, so a Quick / batch estimate opens in Detailed on the
   // SAME engine AND the SAME numbers it was priced on. The Quick harness card / comparator
   // are driven purely by inferComparatorInputs(rawText) + model — NOT by the stored vars —
@@ -531,17 +531,17 @@
   function qeModelSelectBare(id, val, onchangeFn, includeAnchor) {
     return '<select id="' + id + '" onchange="' + (onchangeFn || "qeRebuild()") + '">' + qeModelOptionsBody(val, includeAnchor) + "</select>";
   }
-  // Grouped model <select> for the GitHub Copilot harness — only models Copilot
+  // Grouped model <select> for the Microsoft Copilot harness — only models Copilot
   // Studio exposes, grouped by Studio's Deep/General use tags, proxy rates flagged.
   function qeModelSelect(id, val, onchangeFn) {
     var m = val ? EC.MODEL_RATES[val] : null;
-    var hint = "Only models available in Copilot Studio. Model choice is the largest cost lever on the GitHub Copilot harness. Choose \u201CNo specific model\u201D for the model-blind published-band estimate.";
+    var hint = "Only models available in Copilot Studio. Model choice is the largest cost lever on the Microsoft Copilot harness. Choose \u201CNo specific model\u201D for the model-blind published-band estimate.";
     if (m && m.rateSource === "proxy") hint = "\u26A0 Proxy rate \u2014 Copilot Studio publishes no per-token rate for this model; priced at the nearest GitHub-listed sibling (" + esc(m.proxyOf) + "). Directional. " + hint;
     return '<div class="calc-field"><label>Model \u2014 biggest cost factor</label>' +
       '<select id="' + id + '" onchange="' + (onchangeFn || "qeRebuild()") + '">' + qeModelOptionsBody(val) + "</select>" +
       '<div class="hint">' + esc(hint) + "</div></div>";
   }
-  // Read-only, live-updating "Credits per task" for the model-driven GitHub harness.
+  // Read-only, live-updating "Credits per task" for the model-driven Microsoft Copilot harness.
   // Shows the value the canonical engine computes from the per-turn inputs above, so
   // switching model (or any token field) visibly moves the number instead of hiding it.
   function qeGhComputedField(v) {
@@ -562,7 +562,7 @@
         selField("qe-channel", "Channel", [["chat", "Chat / text"], ["voice", "Voice / phone"]], v.channel, "") +
         (v.channel === "voice" ? numField("qe-voicemin", "Avg voice minutes / conversation", v.voiceMinutes != null ? v.voiceMinutes : 5, "Voice is billed per minute; core answer/action activity during the call is included.") : "") +
         selField("qe-orch", "Orchestration", [["generative", "Generative (agent decides)"], ["classic", "Classic (fixed topics)"]], v.orchestration, "") +
-        selField("qe-harness", "Harness (engine)", [["standard", "Standard (topics · license-covered)"], ["github-copilot", "GitHub Copilot (autonomous · credits for all usage)"], ["chat", "M365 Copilot agent (declarative · license-covered)"]], v.harness || "standard", "GitHub Copilot harness is never covered by an M365 Copilot license; standard harness and M365 Copilot agents are covered for licensed employees.", "qeRebuildStructural()") +
+        selField("qe-harness", "Harness (engine)", [["standard", "Standard (topics · license-covered)"], ["github-copilot", "Microsoft Copilot harness (autonomous · credits for all usage)"], ["chat", "M365 Copilot agent (declarative · license-covered)"]], v.harness || "standard", "Microsoft Copilot harness is never covered by an M365 Copilot license; standard harness and M365 Copilot agents are covered for licensed employees.", "qeRebuildStructural()") +
         (v.harness === "github-copilot" ? (
           qeModelSelect("qe-ghmodel", v.model || "", "qeRebuildStructural()") +
           (v.model ? (
@@ -573,12 +573,12 @@
             numField("qe-ghcache", "Cache-hit % (re-sent context)", v.cacheHitPct != null ? v.cacheHitPct : 0, "Share of input served from cache (~10\u00d7 cheaper) \u2014 the dominant lever for agentic burn.") +
             qeGhComputedField(v)
           ) : (
-            selField("qe-ghtier", "GitHub task complexity (published tier)", [["simple", "Simple — Light (100–300)"], ["medium", "Medium (300–500)"], ["complex", "Complex — Heavy (>500)"]], v.ghTier || "medium", "Microsoft publishes per-task credit RANGES by complexity — not a per-action rate card. The tier seeds the credits-per-task anchor (biased high; Heavy is open-ended).", "qeRebuildStructural()") +
+            selField("qe-ghtier", "Harness task complexity (published tier)", [["simple", "Simple — Light (100–300)"], ["medium", "Medium (300–500)"], ["complex", "Complex — Heavy (>500)"]], v.ghTier || "medium", "Microsoft publishes per-task credit RANGES by complexity — not a per-action rate card. The tier seeds the credits-per-task anchor (biased high; Heavy is open-ended).", "qeRebuildStructural()") +
             numField("qe-ghpertask", "Credits per task", v.ghPerTask != null ? v.ghPerTask : 400, "Seeded from the tier; edit upward with no cap for heavier tasks. Overrides the tier anchor.")
           )) +
           numField("qe-ghbuild", "Build & test runs (one-time)", v.ghBuildRuns != null ? v.ghBuildRuns : 40, "Build/test/eval consume credits before you publish.")
         ) : v.harness === "standard" ? (
-          '<div class="hint" style="grid-column:1/-1;margin:-.3rem 0 .2rem">On the <strong>standard harness</strong>, the model your agent runs on is a <strong>quality / latency</strong> choice \u2014 it does <strong>not</strong> change your credit bill. Standard-harness credits are metered <strong>per event</strong> (answer, action, grounding) at fixed rates regardless of model. The only model-linked cost is a premium AI-tool tier or extra deep-reasoning actions. Model-as-a-cost-driver applies on the <strong>GitHub Copilot harness</strong>.</div>'
+          '<div class="hint" style="grid-column:1/-1;margin:-.3rem 0 .2rem">On the <strong>standard harness</strong>, the model your agent runs on is a <strong>quality / latency</strong> choice \u2014 it does <strong>not</strong> change your credit bill. Standard-harness credits are metered <strong>per event</strong> (answer, action, grounding) at fixed rates regardless of model. The only model-linked cost is a premium AI-tool tier or extra deep-reasoning actions. Model-as-a-cost-driver applies on the <strong>Microsoft Copilot harness</strong>.</div>'
         ) : "") +
         selField("qe-know", "Knowledge grounding", [["none", "None"], ["docs", "Documents / KB"], ["tenantGraph", "M365 tenant graph"]], v.knowledge, why.knowledge || "") +
         numField("qe-actions", "# system actions / run", v.actionsCount, "Connector calls: route, create, update, notify…") +
@@ -655,7 +655,7 @@
     if (!state.qe) return;
     var v = state.qe.vars;
     if (v.harness == null) v.harness = "standard";
-    // GitHub harness: default the task tier from the scenario's complexity (t-shirt size) unless
+    // Microsoft Copilot harness: default the task tier from the scenario's complexity (t-shirt size) unless
     // the user explicitly picked one; the tier seeds the editable credits-per-task anchor.
     if (v.harness === "github-copilot") {
       if (v.model) {
@@ -874,7 +874,7 @@
       "</div>" +
       '<div class="lbl">Credits / month</div><div class="big">' + fmt(est.monthly) + "</div>" +
       '<div class="hint" title="Directional band, roughly 0.6× to 1.6× the midpoint — not a hard min/max">' + fmt(rng.low) + " – " + fmt(rng.high) + " range</div>" +
-      '<div class="hint">' + (est.harness === "github-copilot" ? "GitHub Copilot harness — no license coverage; net = gross" : (est.covered ? "net billable, after M365 license coverage (gross " + fmt(est.grossMonthly) + ")" : "net = gross (no coverage applies)")) + "</div>" +
+      '<div class="hint">' + (est.harness === "github-copilot" ? "Microsoft Copilot harness — no license coverage; net = gross" : (est.covered ? "net billable, after M365 license coverage (gross " + fmt(est.grossMonthly) + ")" : "net = gross (no coverage applies)")) + "</div>" +
       '<div class="lbl" style="margin-top:0.7rem">Cost / month</div>' +
       "<div>" + money(cost.payg) + ' <span class="hint">PAYG</span> &middot; ' + money(cost.prepaid) + ' <span class="hint">prepaid</span></div>' +
       '<div class="qe-note" style="margin-top:0.85rem">Size = build effort. Cost = credits × volume. They move independently.</div>';
@@ -919,10 +919,10 @@
     var cards = isAuto
       ? qeCard(fmt(est.units), "Events / mo") + qeCard(fmtDec(est.perUnit), "Credits / event") + qeCard(fmt(est.monthly), "Credits / mo")
       : qeCard(fmt(est.grossMonthly), "Gross credits / mo") + qeCard(fmt(est.netMonthly), "Net billable / mo") + qeCard(fmt(est.billed), "Billed users");
-    var harnessName = est.harness === "github-copilot" ? "GitHub Copilot harness"
+    var harnessName = est.harness === "github-copilot" ? "Microsoft Copilot harness"
       : est.harness === "chat" ? "M365 Copilot agent" : "Standard harness";
 
-    // ── Inline GitHub-harness refinement (tier or model note) — harness selection itself
+    // ── Inline Microsoft Copilot harness refinement (tier or model note) — harness selection itself
     // now lives in the plain-language confirmation cards at the top of the results.
     var switchHtml = "";
     if (!isAuto) {
@@ -970,8 +970,8 @@
         ghBandNote = "\u2248 " + fmt(tasks) + " tasks/mo \u00d7 " + band[0] + "\u2013" + band[1] + " cr \u00b7 " + effTier + " band \u00b7 midpoint " + fmt(ghEst.grossMonthly);
       }
       var covLine = '<span' + (isGh ? "" : ' style="font-weight:700"') + '>&bull; <strong>Standard / M365 Copilot agent</strong> \u2014 billed <em>per response</em>, covered in Teams &middot; Copilot Chat &middot; SharePoint: net <strong>' + fmt(covEst.netMonthly) + '</strong> / mo <span class="hint" style="display:inline">(gross ' + fmt(covEst.grossMonthly) + '; ' + covPct + '% zero-rated for licensed users)</span></span>';
-      var ghLine = '<span' + (isGh ? ' style="font-weight:700"' : "") + '>&bull; <strong>GitHub Copilot</strong> \u2014 billed <em>per task</em>, never covered: net = gross <strong>' + fmt(ghLo) + '\u2013' + fmt(ghHi) + '</strong> / mo <span class="hint" style="display:inline">(' + ghBandNote + ' &middot; + one-time build &amp; test ' + fmt(ghEst.buildTestCredits) + ')</span></span>';
-      var unitNote = '<div class="hint" style="margin:.35rem 0 .1rem">Different units: standard bills each <strong>response</strong>; the GitHub harness bills each <strong>task</strong> \u2014 a multistep run that does the work of several responses. We estimate <strong>' + fmt(tasks) + ' tasks/mo</strong> from your volume assuming ~<strong>' + fmtDec(cpt) + ' responses per task</strong> \u2014 tune it: ' +
+      var ghLine = '<span' + (isGh ? ' style="font-weight:700"' : "") + '>&bull; <strong>Microsoft Copilot harness</strong> \u2014 billed <em>per task</em>, never covered: net = gross <strong>' + fmt(ghLo) + '\u2013' + fmt(ghHi) + '</strong> / mo <span class="hint" style="display:inline">(' + ghBandNote + ' &middot; + one-time build &amp; test ' + fmt(ghEst.buildTestCredits) + ')</span></span>';
+      var unitNote = '<div class="hint" style="margin:.35rem 0 .1rem">Different units: standard bills each <strong>response</strong>; the Microsoft Copilot harness bills each <strong>task</strong> \u2014 a multistep run that does the work of several responses. We estimate <strong>' + fmt(tasks) + ' tasks/mo</strong> from your volume assuming ~<strong>' + fmtDec(cpt) + ' responses per task</strong> \u2014 tune it: ' +
         '<input type="number" min="1" step="0.5" value="' + fmtDec(cpt) + '" aria-label="Responses per task" style="width:4.5rem" onchange="qeSetConvPerTask(this.value)"> responses / task.</div>';
       cov = '<div class="em-why" style="border-left:3px solid var(--md-primary-fg-color);padding-left:.6rem">' +
         '<strong>Cost by harness \u2014 same agent &amp; volume</strong> <span class="hint" style="display:inline">(showing ' + harnessName + ')</span><br>' +
@@ -999,7 +999,7 @@
   // the DECISION: plain fit + this agent's cost + why you'd pick it. Costs come from the same
   // per-task engine as the banner/comparator, so the whole page tells one consistent story.
   var QE_HARNESS_CARDS = [
-    { key: "github-copilot", icon: "\uD83E\uDDE0", name: "Smart, multi-step agent", sub: "GitHub Copilot harness",
+    { key: "github-copilot", icon: "\uD83E\uDDE0", name: "Smart, multi-step agent", sub: "Microsoft Copilot harness",
       desc: "Reasons through changing, multi-step work \u2014 research, analysis, or several steps in a row.",
       benefit: "Most capable \u2014 handles reasoning and non-deterministic work the simpler engines can\u2019t. Worth the higher cost when the job genuinely needs it.",
       autoDesc: "Reasons through each event \u2014 reads the input, decides, and acts across several steps every run.",
@@ -1017,7 +1017,7 @@
   function qeHarnessConfirmHtml(v, why) {
     var auto = v.archetype === "autonomous";
     var unit = auto ? "run" : "task";
-    // Autonomous agents have no user-facing M365 chat surface — offer GitHub harness vs agent flow.
+    // Autonomous agents have no user-facing M365 chat surface — offer Microsoft Copilot harness vs agent flow.
     var cards = QE_HARNESS_CARDS.filter(function (c) { return !(auto && c.key === "chat"); });
     var nameOf = function (c) { return (auto && c.autoName) ? c.autoName : c.name; };
     var descOf = function (c) { return (auto && c.autoDesc) ? c.autoDesc : c.desc; };
@@ -1031,7 +1031,7 @@
     if (EC.inferComparatorInputs && state.qe && state.qe.raw) {
       try {
         var cinp = EC.inferComparatorInputs(state.qe.raw);
-        if (v.model) cinp.model = v.model; // respect the picker — model drives the GitHub harness cost
+        if (v.model) cinp.model = v.model; // respect the picker — model drives the Microsoft Copilot harness cost
         r = EC.comparePlatforms(cinp);
       } catch (e) { r = null; }
     }
@@ -1066,7 +1066,7 @@
       // Small tasks sit at Microsoft's published Light-band minimum (~100) — flag it so several
       // scenarios landing on the same floor reads as "the minimum," not a bug.
       var floorNote = (c.floored && !c.covered)
-        ? '<div class="qe-hn-floor" title="Microsoft prices the GitHub Copilot harness in per-task bands (Light 100\u2013300 / Medium 300\u2013500 / Heavy >500). Light, short tasks sit at the ~100-credit published minimum.">at the published Light-band minimum (~100)</div>'
+        ? '<div class="qe-hn-floor" title="Microsoft prices the Microsoft Copilot harness in per-task bands (Light 100\u2013300 / Medium 300\u2013500 / Heavy >500). Light, short tasks sit at the ~100-credit published minimum.">at the published Light-band minimum (~100)</div>'
         : "";
       return '<div class="qe-hn-cost">' + main + " " + rel + "</div>" + floorNote;
     };
@@ -1083,8 +1083,8 @@
       "</button>";
     };
     var scope = auto
-      ? 'These are the <b>Copilot Studio</b> engines (harnesses) for an event-driven agent, billed in <b>Copilot Credits</b> \u2014 every run is billed (no license coverage). The \u201CGitHub Copilot harness\u201D is Studio\u2019s reasoning engine, <b>not</b> the standalone GitHub Copilot coding tool.'
-      : 'These are the <b>Copilot Studio</b> engines (harnesses), billed in <b>Copilot Credits</b>. The \u201CGitHub Copilot harness\u201D is Studio\u2019s reasoning engine \u2014 <b>not</b> the standalone GitHub Copilot coding tool in your IDE.';
+      ? 'These are the <b>Copilot Studio</b> engines (harnesses) for an event-driven agent, billed in <b>Copilot Credits</b> \u2014 every run is billed (no license coverage). The \u201CMicrosoft Copilot harness\u201D is Studio\u2019s reasoning engine (formerly the GitHub Copilot harness), <b>not</b> the Microsoft Copilot app your users chat in.'
+      : 'These are the <b>Copilot Studio</b> engines (harnesses), billed in <b>Copilot Credits</b>. The \u201CMicrosoft Copilot harness\u201D is Studio\u2019s reasoning engine (formerly the GitHub Copilot harness) \u2014 <b>not</b> the Microsoft Copilot app your users chat in.';
     return '<div class="qe-hn-wrap">' +
       '<div class="qe-hn-q">We think this is a <b>' + esc(nameOf(rec).toLowerCase()) + '</b>. Sound right?</div>' +
       '<div class="qe-hn-why">' + (whyLine ? esc(whyLine) + " " : "") + "Pick the option that fits \u2014 cost per " + unit + " is shown on each.</div>" +
@@ -1096,7 +1096,7 @@
   // Promoted model picker — shown right under the harness cards when the smart/multi-step
   // engine is selected, because model is the single biggest cost factor there.
   function qeHarnessModelRow(v, why) {
-    var sel = v.model || EC.MODEL_DEFAULT; // GitHub harness always resolves to a concrete model
+    var sel = v.model || EC.MODEL_DEFAULT; // Microsoft Copilot harness always resolves to a concrete model
     var m = EC.MODEL_RATES[sel] || null;
     var whyModel = (why && why.model) ? why.model : "This is the biggest cost factor for this kind of agent.";
     return '<div class="qe-hn-model">' +
@@ -1117,7 +1117,7 @@
     var desc = state.qe && state.qe.raw ? state.qe.raw : "";
     if (!desc || !EC.inferComparatorInputs) return "";
     var binp = EC.inferComparatorInputs(desc);
-    if (v.model) binp.model = v.model; // banner % must track the picked model on the GitHub side
+    if (v.model) binp.model = v.model; // banner % must track the picked model on the Microsoft Copilot harness side
     var r = EC.comparePlatforms(binp);
     var auto = v.archetype === "autonomous";
     var curIsGh = (v.harness || "standard") === "github-copilot";
@@ -1130,11 +1130,11 @@
       var pct = Math.round((1 - altCost / curCost) * 100);
       var txt;
       if (curIsGh) {
-        // Current pick is the pricier GitHub harness — invite the user to understand WHY.
-        txt = 'You\u2019ve got the <b>smart, multi-step engine</b> (GitHub Copilot harness) \u2014 the most capable, and usually the priciest because it re-reads a lot of context every ' + (auto ? "run" : "turn") + '. ' + (simplerName.charAt(0).toUpperCase() + simplerName.slice(1)) + ' could run about <b>' + pct + '% less</b> if it can handle the work. <span class="qe-cmp-link">See why the harness costs more, and compare the options \u2192</span>';
+        // Current pick is the pricier Microsoft Copilot harness — invite the user to understand WHY.
+        txt = 'You\u2019ve got the <b>smart, multi-step engine</b> (Microsoft Copilot harness) \u2014 the most capable, and usually the priciest because it re-reads a lot of context every ' + (auto ? "run" : "turn") + '. ' + (simplerName.charAt(0).toUpperCase() + simplerName.slice(1)) + ' could run about <b>' + pct + '% less</b> if it can handle the work. <span class="qe-cmp-link">See why the harness costs more, and compare the options \u2192</span>';
       } else {
-        // Rare: the GitHub harness is actually the cheaper option here (long, grounded back-and-forth).
-        txt = 'Worth knowing \u2014 for a job with this much grounded back-and-forth, the <b>GitHub Copilot harness</b> could actually run about <b>' + pct + '% less</b> here. <span class="qe-cmp-link">See why, and compare the options \u2192</span>';
+        // Rare: the Microsoft Copilot harness is actually the cheaper option here (long, grounded back-and-forth).
+        txt = 'Worth knowing \u2014 for a job with this much grounded back-and-forth, the <b>Microsoft Copilot harness</b> could actually run about <b>' + pct + '% less</b> here. <span class="qe-cmp-link">See why, and compare the options \u2192</span>';
       }
       return '<a class="qe-cmp-alert red" href="' + href + '">' +
         '<span class="qe-cmp-dot"></span>' +
@@ -1142,7 +1142,7 @@
     }
     return '<a class="qe-cmp-alert green" href="' + href + '">' +
       '<span class="qe-cmp-dot"></span>' +
-      '<span class="qe-cmp-txt">This looks like the right-cost engine for the work. <span class="qe-cmp-link">See how it compares to the GitHub Copilot harness and the others \u2192</span></span></a>';
+      '<span class="qe-cmp-txt">This looks like the right-cost engine for the work. <span class="qe-cmp-link">See how it compares to the Microsoft Copilot harness and the others \u2192</span></span></a>';
   }
 
   function qeResultsHtml() {
@@ -1218,7 +1218,7 @@
   // render and the change handler never drift.
   function qeExpNote(exp) {
     return exp === "new"
-      ? 'The <strong>GitHub Copilot harness</strong> is the modern, instruction-driven Copilot Studio agent \u2014 a single reasoning agent with <strong>no topics</strong>, generative orchestration, and instructions written straight into the agent. It imports cleanly as an unmanaged solution; add tools &amp; knowledge in the portal to extend it. Bills <strong>Copilot Credits for all usage</strong> (never license-covered). <strong>Recommended.</strong>'
+      ? 'The <strong>Microsoft Copilot harness</strong> is the modern, instruction-driven Copilot Studio agent \u2014 a single reasoning agent with <strong>no topics</strong>, generative orchestration, and instructions written straight into the agent. It imports cleanly as an unmanaged solution; add tools &amp; knowledge in the portal to extend it. Bills <strong>Copilot Credits for all usage</strong> (never license-covered). <strong>Recommended.</strong>'
       : 'Generates a <strong>standard-harness</strong> agent (topics &amp; rules you author \u2014 predictable, and covered by a Microsoft 365 Copilot license in M365 channels). Imports cleanly. Use when you want a deterministic, rules-based build.';
   }
   // Work IQ pre-wires differently per experience: classic ships the two MCP tools inside
@@ -1232,7 +1232,7 @@
   }
   function qeWorkIQNote(exp) {
     return exp === "new"
-      ? 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files) instead of one-off connectors. <strong>Not pre-wired on the GitHub Copilot harness</strong> \u2014 checking this adds a NEXT-STEPS reminder to switch Work&nbsp;IQ on in the portal (Knowledge &rarr; Work&nbsp;IQ) after import. Bills ~10 credits per response. Want it pre-wired now? Use the <strong>standard harness</strong>.'
+      ? 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files) instead of one-off connectors. <strong>Not pre-wired on the Microsoft Copilot harness</strong> \u2014 checking this adds a NEXT-STEPS reminder to switch Work&nbsp;IQ on in the portal (Knowledge &rarr; Work&nbsp;IQ) after import. Bills ~10 credits per response. Want it pre-wired now? Use the <strong>standard harness</strong>.'
       : 'Grounds on the Microsoft&nbsp;365 tenant graph (people, meetings, mail &amp; files) instead of one-off connectors. <strong>Wired into the package</strong> \u2014 the two Work&nbsp;IQ MCP tools ship inside, ready to bind on the import Connections step. Bills ~10 credits per response.';
   }
   function qeStarterHtml() {
@@ -1245,7 +1245,7 @@
         '<div class="section-label qe-seg-label" id="qe-pkg-exp-label">Harness (Copilot Studio engine)</div>' +
         '<div class="qe-seg" role="radiogroup" aria-labelledby="qe-pkg-exp-label" id="qe-pkg-experience">' +
           qeSegOpt("classic", "Standard harness", "Topics &amp; rules you author \u2014 predictable, license-covered.", exp) +
-          qeSegOpt("new", "GitHub Copilot harness", "Instruction-driven, generative orchestration \u2014 credits for all usage.", exp) +
+          qeSegOpt("new", "Microsoft Copilot harness", "Instruction-driven, generative orchestration \u2014 credits for all usage.", exp) +
         '</div>' +
         '<div class="qe-seg-note hint" id="qe-pkg-exp-note">' + qeExpNote(exp) + '</div>' +
       '</div>' +
@@ -1256,9 +1256,9 @@
       '</label>' +
       '<div class="qe-seg-note hint" id="qe-pkg-workiq-note" style="margin:.1rem 0 .55rem">' + qeWorkIQNote(exp) + '</div>' +
       '<div class="qe-pkg-skills">' +
-        '<label class="section-label qe-seg-label" for="qe-pkg-skills-input">Skills <span class="qe-pkg-skills-tag">GitHub Copilot harness</span></label>' +
+        '<label class="section-label qe-seg-label" for="qe-pkg-skills-input">Skills <span class="qe-pkg-skills-tag">Microsoft Copilot harness</span></label>' +
         '<textarea id="qe-pkg-skills-input" rows="2" oninput="qePkgSkillsChange(this.value)" placeholder="One skill per line \u2014 e.g. Meeting brief formatter: turns gathered context into an executive brief">' + esc((state.qe && state.qe.pkgSkills) || "") + '</textarea>' +
-        '<div class="qe-seg-note hint" style="margin:.1rem 0 .55rem">Reusable, named instruction modules the agent invokes by name. Format each line <code>Name: what it does</code>. Emitted as editable <strong>Skills</strong> on GitHub Copilot harness agents (the standard harness gets a note to switch).</div>' +
+        '<div class="qe-seg-note hint" style="margin:.1rem 0 .55rem">Reusable, named instruction modules the agent invokes by name. Format each line <code>Name: what it does</code>. Emitted as editable <strong>Skills</strong> on Microsoft Copilot harness agents (the standard harness gets a note to switch).</div>' +
       '</div>' +
       '<button type="button" class="em-btn" onclick="qeDownloadPackage()" aria-label="Download a Copilot Studio starter agent as a solution package ZIP file">\u2b07 Download agent starter (.zip)</button>' +
       '<span class="em-export-status" id="qe-pkg-status" role="status" aria-live="polite" style="margin-left:.6rem"></span>' +
@@ -1401,7 +1401,7 @@
       '<div class="qe-rev-title">Review what will be generated</div>' +
       '<div class="qe-rev-meta">' +
         '<span><strong>Agent:</strong> ' + esc(a.name) + '</span>' +
-        '<span><strong>Harness:</strong> ' + (a.experience === "new" ? "GitHub Copilot harness" : "Standard harness") + '</span>' +
+        '<span><strong>Harness:</strong> ' + (a.experience === "new" ? "Microsoft Copilot harness" : "Standard harness") + '</span>' +
         '<span><strong>Type:</strong> ' + (a.archetype === "autonomous" ? "Autonomous (triggered)" : "Interactive (chat)") + '</span>' +
       '</div>' +
       '<p class="hint" style="margin:.3rem 0 .5rem">Uncheck anything you don\u2019t want. Only the checked items are written into the package, its instructions, and <code>NEXT-STEPS.md</code>.</p>' +
@@ -1487,7 +1487,7 @@
         }).join("") +
         '<div class="qe-rev-empty">Reusable instruction modules the agent invokes by name \u2014 refine each in Studio.</div></div>');
     } else if (a.skills && a.skills.gatedClassic) {
-      out.push('<p class="hint" style="margin:.2rem 0"><strong>Skills</strong> need the <strong>GitHub Copilot harness</strong> \u2014 switch the harness above to ship them (see NEXT-STEPS).</p>');
+      out.push('<p class="hint" style="margin:.2rem 0"><strong>Skills</strong> need the <strong>Microsoft Copilot harness</strong> \u2014 switch the harness above to ship them (see NEXT-STEPS).</p>');
     }
     if (hasPlaceholder) {
       out.push('<p class="hint" style="margin:.2rem 0"><strong>Note:</strong> items flagged <em>placeholder URL</em> use an example address \u2014 update it in Copilot Studio after import.</p>');
@@ -1548,7 +1548,7 @@
       if (host) { host.innerHTML = ""; host.style.display = "none"; }
       var nRemoved = exclude.connectors.length + exclude.knowledge.length + exclude.capabilities.length;
       qePkgStatus(okDl
-        ? ("Built \u2713 " + pkg.filename + " (" + (opts.experience === "new" ? "GitHub Copilot harness" : "standard harness") + (nRemoved ? ", " + nRemoved + " removed" : "") + ")")
+        ? ("Built \u2713 " + pkg.filename + " (" + (opts.experience === "new" ? "Microsoft Copilot harness" : "standard harness") + (nRemoved ? ", " + nRemoved + " removed" : "") + ")")
         : "Downloads aren't supported in this browser.");
     } catch (e) {
       qePkgStatus("Couldn't build the package: " + (e && e.message ? e.message : String(e)));
@@ -1685,7 +1685,7 @@
         state.qe.why.model = mi.why;
       }
     } else {
-      // Leaving the GitHub harness — model doesn't affect credits elsewhere; drop it so
+      // Leaving the Microsoft Copilot harness — model doesn't affect credits elsewhere; drop it so
       // the standard/chat path is model-blind and the copy stays clean.
       delete v.model;
     }
@@ -1706,7 +1706,7 @@
     state.qe.vars.ghPerTask = EC.ghTierCredits(t);
     if (document.getElementById("qe-results-full")) qeRenderResultsInner();
   }
-  // Responses-per-task: the divisor that converts response volume into GitHub tasks.
+  // Responses-per-task: the divisor that converts response volume into harness tasks.
   function qeSetConvPerTask(n) {
     if (!state.qe) return;
     state.qe.vars.conversationsPerTask = Math.max(1, parseFloat(n) || EC.CONV_PER_TASK);
@@ -1798,7 +1798,7 @@
     var lines = [
       "Regime:                         " + (f.regime === "autonomous" ? "autonomous (per-run)" : "interactive (per-user)"),
       "Harness:                        " + (f.newExperience
-        ? "GitHub Copilot (cliagent" + (f.modelSeries ? ", model " + f.modelSeries : "") + (f.reasoningModel ? ", reasoning" : "") + ", generative runtime)"
+        ? "Microsoft Copilot harness (cliagent" + (f.modelSeries ? ", model " + f.modelSeries : "") + (f.reasoningModel ? ", reasoning" : "") + ", generative runtime)"
         : "Standard (topics)"),
       "Topics (AdaptiveDialog):        " + f.topics,
       "Triggers:                       " + f.triggers,
@@ -1850,7 +1850,7 @@
     // render nothing here). model series + reasoning flag + web-search + agent-flow tools
     // all come straight from the shared verified vocabulary, not keyword guessing.
     if (f.newExperience) {
-      var badges = '<span class="sp-chip">GitHub Copilot harness</span>' +
+      var badges = '<span class="sp-chip">Microsoft Copilot harness</span>' +
         '<span class="sp-chip">Generative runtime</span>';
       if (f.modelSeries) badges += '<span class="sp-chip">Model · ' + esc(f.modelSeries) + (f.reasoningModel ? " · reasoning" : "") + '</span>';
       if (f.webSearch) badges += '<span class="sp-chip">Web search on</span>';
@@ -1887,7 +1887,7 @@
     if (!recs.length) {
       return head +
         '<div class="sp-rec sp-rec--ok"><div class="sp-rec-title">\u2713 Already following current best practices</div>' +
-        '<div class="sp-rec-body">This agent uses the GitHub Copilot harness (generative orchestration) and shows no obvious one-off Microsoft 365 reads to consolidate. Nice work.</div></div></div>';
+        '<div class="sp-rec-body">This agent uses the Microsoft Copilot harness (generative orchestration) and shows no obvious one-off Microsoft 365 reads to consolidate. Nice work.</div></div></div>';
     }
     var body = recs.map(function (r) {
       var tag = SP_REC_TAG[r.severity] || "Tip";
@@ -2199,7 +2199,7 @@
       var gband = EC.GH_TIER_RANGE[s.vars.ghTier] || null;
       var gtasks = (s.estimate && s.estimate.tasksPerMonth != null) ? s.estimate.tasksPerMonth : null;
       var gcpt = (s.estimate && s.estimate.conversationsPerTask) || EC.CONV_PER_TASK;
-      engineLine = '<div class="hint"><strong>Engine:</strong> GitHub Copilot harness \u2014 billed <em>per task</em>, never license-covered. '
+      engineLine = '<div class="hint"><strong>Engine:</strong> Microsoft Copilot harness \u2014 billed <em>per task</em>, never license-covered. '
         + (gtasks != null ? '&asymp; ' + fmt(gtasks) + ' tasks/mo (\u2248 volume / ' + fmtDec(gcpt) + ' conv per task) \u00d7 ' : '')
         + fmtDec(s.estimate.perTask || s.perUnit) + ' cr'
         + (gband ? ' (' + esc(s.vars.ghTier) + ' band ' + gband[0] + '\u2013' + gband[1] + ')' : '')
@@ -2217,7 +2217,7 @@
       '<div class="hint">≈ ' + fmt(s.range.low) + "–" + fmt(s.range.high) + " credits / mo · " + money(s.cost.payg) + " PAYG · " + money(s.cost.prepaid) + " prepaid.</div>" +
       (warns ? "<div><strong>Needs attention</strong><ul>" + warns + "</ul></div>" : "") +
       (((s.vars.harness || "standard") === "github-copilot")
-        ? '<div class="qi-open"><span class="hint">The Detailed estimator doesn\u2019t model the GitHub Copilot harness yet — fine-tune this scenario in <strong>Quick</strong> mode (harness switch + task tier).</span></div>'
+        ? '<div class="qi-open"><span class="hint">The Detailed estimator doesn\u2019t model the Microsoft Copilot harness yet — fine-tune this scenario in <strong>Quick</strong> mode (harness switch + task tier).</span></div>'
         : '<div class="qi-open"><button type="button" class="em-btn" onclick="qiRowToDetailed(' + i + ')">' + (s.edited ? "Edit again in Detailed estimator" : "Open in Detailed estimator") + ' &rarr;</button></div>') +
       "</div>";
   }
@@ -2380,7 +2380,7 @@
       var sz = a.estimate && a.estimate.buildEffort ? a.estimate.buildEffort : "—";
       var harn = (a.estimate && a.estimate.harness) || (a.experience === "classic" ? "standard" : "github-copilot");
       var eng = harn === "github-copilot"
-        ? '<span title="GitHub Copilot harness — bills Copilot Credits for all usage; never license-covered" style="font-weight:700;color:#6a1b9a">GitHub Copilot</span>'
+        ? '<span title="Microsoft Copilot harness — bills Copilot Credits for all usage; never license-covered" style="font-weight:700;color:#6a1b9a">Microsoft Copilot harness</span>'
         : esc(harnessLabel(harn));
       var flags = [];
       if (a.unmapped && a.unmapped.length) flags.push('<span class="bulk-badge" title="Systems mentioned but not auto-wired — see NEXT-STEPS.md">' + a.unmapped.length + " to wire</span>");
@@ -2402,7 +2402,7 @@
     var priceNote = t.priced < analysis.length
       ? ' <span class="hint">(' + (analysis.length - t.priced) + ' not priced)</span>' : "";
     var buildTestSpan = t.buildTest > 0
-      ? '<span><span class="big">' + fmt(t.buildTest) + '</span> one-time build &amp; test credits (GitHub harness)</span>'
+      ? '<span><span class="big">' + fmt(t.buildTest) + '</span> one-time build &amp; test credits (Microsoft Copilot harness)</span>'
       : "";
     el.innerHTML =
       '<div class="bulk-summary">' +
@@ -2423,7 +2423,7 @@
       '</tr></thead><tbody>' + rows + '</tbody>' +
       '<tfoot><tr><td colspan="9">Portfolio credits / month</td><td class="num">' + fmt(t.monthly) + '</td><td></td></tr></tfoot>' +
       '</table></div>' +
-      '<p class="hint">*Tools/connectors your description implied. These starters ship as the modern instruction-driven agent, billed as the <strong>GitHub Copilot harness</strong> — Copilot Credits bill for <strong>all usage</strong> (never license-covered); tools are added in Copilot Studio after import (each package\'s NEXT-STEPS.md lists them). Cr / mo is recurring; the one-time build &amp; test credits shown above are separate. Sizes and credits are directional starting points (same engine as Quick), not a real LLM analysis. These are starter agents to extend, not production-ready.</p>';
+      '<p class="hint">*Tools/connectors your description implied. These starters ship as the modern instruction-driven agent, billed as the <strong>Microsoft Copilot harness</strong> — Copilot Credits bill for <strong>all usage</strong> (never license-covered); tools are added in Copilot Studio after import (each package\'s NEXT-STEPS.md lists them). Cr / mo is recurring; the one-time build &amp; test credits shown above are separate. Sizes and credits are directional starting points (same engine as Quick), not a real LLM analysis. These are starter agents to extend, not production-ready.</p>';
     el.classList.remove("em-hidden");
   }
 
@@ -2617,7 +2617,7 @@
       } else { v.model = null; }
     } else { v.model = null; }
     sc.vars = v;
-    // The per-action grid is hidden and irrelevant on the GitHub harness (it prices per task),
+    // The per-action grid is hidden and irrelevant on the Microsoft Copilot harness (it prices per task),
     // so keep the scenario's existing profile there instead of zeroing it from empty rows.
     if (!isGh) {
       sc.profile = normal.map(function (r) { return { name: r.name, uses: r.uses, credits: r.credits }; });
@@ -2679,12 +2679,12 @@
   var qiPromptVariant = "chat";
   var QI_AGENT_SLOT = "My agents (one per line \u2014 for each, say what it does, who uses it, how often, " +
     "the channel, any knowledge it grounds on, roughly how many system actions it takes, and whether it's a " +
-    "rule-based Q&A agent (standard harness) or a reasoning-heavy, multistep/agentic one (GitHub Copilot harness)):\n1)\n2)";
+    "rule-based Q&A agent (standard harness) or a reasoning-heavy, multistep/agentic one (Microsoft Copilot harness)):\n1)\n2)";
   function qiPromptChat() {
     return "You're helping me fill in the 'Scenarios' sheet of this Copilot Credit Estimator workbook, to paste back into the sheet. " +
       "Use the prefilled 'Examples' sheet as the pattern and add one row per agent from my list below. " +
       "Infer each column from my descriptions and leave a cell blank if it isn't implied \u2014 don't invent enum or number values. " +
-      "For the Harness column, use 'GitHub Copilot' for reasoning-heavy, multistep/agentic agents and 'Standard' for rule-based Q&A / topic agents.\n\n" +
+      "For the Harness column, use 'Microsoft Copilot harness' for reasoning-heavy, multistep/agentic agents and 'Standard' for rule-based Q&A / topic agents.\n\n" +
       QI_AGENT_SLOT;
   }
   function qiPromptCowork() {
@@ -2692,8 +2692,8 @@
     var defs = schema.map(function (c) { return "- " + c.header + ": " + (c.hint || ""); }).join("\n");
     return "Act as a Copilot Studio sizing analyst and fill the 'Scenarios' sheet of this Copilot Credit Estimator workbook. " +
       "Work through my agent list step by step. For each agent: infer every column from the description, and be explicit about two judgements \u2014 " +
-      "(1) the Harness: 'GitHub Copilot' for reasoning-heavy, multistep/agentic work (billed per task in Copilot Credits, never license-covered) vs 'Standard' / 'M365 Copilot agent' for rule-based, license-covered conversations; and " +
-      "(2) for GitHub-harness agents, the task complexity (light / medium / heavy) based on how many systems, steps and reasoning each task needs. " +
+      "(1) the Harness: 'Microsoft Copilot harness' for reasoning-heavy, multistep/agentic work (billed per task in Copilot Credits, never license-covered) vs 'Standard' / 'M365 Copilot agent' for rule-based, license-covered conversations; and " +
+      "(2) for Microsoft Copilot harness agents, the task complexity (light / medium / heavy) based on how many systems, steps and reasoning each task needs. " +
       "Use the 'Examples' sheet as the row pattern, one row per agent; leave a cell blank if it isn't implied \u2014 don't invent enum or number values. " +
       "Return the rows as a table I can paste back into the sheet, plus a one-line rationale per agent for the Harness choice.\n\n" +
       "Column definitions:\n" + defs + "\n\n" +
@@ -2750,11 +2750,11 @@
   function plainVolume(s) { var v = s.vars; return v.archetype === "autonomous" ? (fmt(v.events || 0) + " events/mo") : (fmt((v.users || 0) * (v.interactions || 0)) + " conv/mo"); }
   // Copilot Studio engine (billing harness) label. GitHub Copilot bills Copilot Credits for ALL
   // usage and is never license-covered; standard / chat are covered in M365 channels.
-  function harnessLabel(h) { h = h || "standard"; return h === "github-copilot" ? "GitHub Copilot" : (h === "chat" ? "M365 Copilot agent" : "Standard"); }
+  function harnessLabel(h) { h = h || "standard"; return h === "github-copilot" ? "Microsoft Copilot harness" : (h === "chat" ? "M365 Copilot agent" : "Standard"); }
   function engineCell(s) {
     var h = (s.vars && s.vars.harness) || "standard", lbl = harnessLabel(h);
     return h === "github-copilot"
-      ? '<span title="GitHub Copilot harness — bills Copilot Credits for all usage; never license-covered" style="font-weight:700;color:#6a1b9a">' + lbl + "</span>"
+      ? '<span title="Microsoft Copilot harness — bills Copilot Credits for all usage; never license-covered" style="font-weight:700;color:#6a1b9a">' + lbl + "</span>"
       : "<span>" + lbl + "</span>";
   }
 

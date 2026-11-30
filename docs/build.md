@@ -9,7 +9,7 @@ hide: [toc]
 Say what you want the agent to do, in plain English. This scaffolds a **ready-to-import Copilot Studio starter** — a baseline agent with **instructions**, any **tools** and **knowledge** it implied, and the standard system topics — that you can download as a solution `.zip` or copy as paste-ready config.
 
 - **Instructions are editable** and are exactly what ships in the `.zip` (what you see is what you get).
-- Pick the **harness**: the *GitHub Copilot harness* (generative, instruction-driven) for reasoning / multi-step work, or the *Standard harness* (topics + rules) for predictable Q&A and single actions.
+- Pick the **harness**: the *Microsoft Copilot harness* (generative, instruction-driven) for reasoning / multi-step work, or the *Standard harness* (topics + rules) for predictable Q&A and single actions.
 
 !!! note "A starting point, not a finished agent"
     The starter imports cleanly, then you finish it in Copilot Studio: pick a connection for each tool, confirm knowledge sources, and review the instructions. Anything that needs a manual step is listed in the generated `NEXT-STEPS.md`. New to importing? See the [Import & Configure guide](agent-import-guide.md) for step‑by‑step setup, gotchas, and an FAQ. To size an agent's running cost, use the [Credit Estimator](credit-estimator.md).
