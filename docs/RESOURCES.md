@@ -41,6 +41,7 @@ the matching stage page on the site. These are the "broad set of resources to le
 | **Microsoft 365 (official channel)** | Official M365 product channel — feature walkthroughs and Copilot demos | [YouTube channel](https://www.youtube.com/@microsoft365) |
 | **Copilot Camp** | Hands-on labs to build agents and extensions — from no-code Studio to pro-code, learn by building | [microsoft.github.io/copilot-camp](https://microsoft.github.io/copilot-camp/) |
 | **Generative AI for Beginners** | A free 21-lesson course on the fundamentals behind Copilot and agents — prompts, models, and apps | [github.com/microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) |
+| **Copilot code review billing will default to the organization** | Official Microsoft resource — Copilot code review billing will default to the organization - GitHub Changelog | [github.blog/changelog/2026-11-25-copilot-code-revi...](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization) |
 
 ---
 
