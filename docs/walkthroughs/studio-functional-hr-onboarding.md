@@ -25,7 +25,7 @@ updated: 2026-06-04
     and for Microsoft 365 Copilot-licensed users **it's covered inside Microsoft 365 channels** (no extra
     credits) — the right, lowest-cost choice for structured, knowledge-driven work like this.
 
-    When a job needs to **reason through a multi-step task on its own**, step up to the **GitHub Copilot
+    When a job needs to **reason through a multi-step task on its own**, step up to the **Microsoft Copilot
     harness** — see [Build a generative agent](studio-generative-agent.md). It's the autonomous engine to
     grow into; the honest tradeoff is that it bills **Copilot Credits for all usage** and a Microsoft 365
     Copilot license never covers it. [Compare the engines](../pick-the-engine.md) · [estimate the net cost](../credit-estimator.md).

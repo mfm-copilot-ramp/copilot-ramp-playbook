@@ -1,10 +1,10 @@
 ---
-title: "Marketing: Brief-to-campaign generation on the GitHub Copilot harness"
+title: "Marketing: Brief-to-campaign generation on the Microsoft Copilot harness"
 description: Build an agentic campaign assistant that turns briefs into asset plans and drafts from approved brand, messaging, and channel guidance.
 stage: studio
 harness: github-copilot
 roles: [maker, marketer]
-tags: [copilot-studio, marketing, campaign, content, brand, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, marketing, campaign, content, brand, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Marketing: Brief-to-campaign generation on the GitHub Copilot harness
+# Marketing: Brief-to-campaign generation on the Microsoft Copilot harness
 
 > Turn a one-paragraph campaign brief into an asset checklist, on-brand drafts, and review-ready next steps without authoring every branch.
 
 **Stage:** Copilot Studio · **For:** Marketing teams, campaign managers, content leads · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -33,7 +33,7 @@ updated: 2026-08-14
 
 ## When to use this
 
-Reach for this when campaign intake is messy: the marketer gives you a partial brief, the needed assets vary by channel, and approved claims live across brand, messaging, and channel-spec documents. A GitHub Copilot harness agent can reason through the whole job, ask for missing essentials, choose the right sources, draft the assets, and route review without you building a topic for every path.
+Reach for this when campaign intake is messy: the marketer gives you a partial brief, the needed assets vary by channel, and approved claims live across brand, messaging, and channel-spec documents. A Microsoft Copilot harness agent can reason through the whole job, ask for missing essentials, choose the right sources, draft the assets, and route review without you building a topic for every path.
 
 Use the [standard-harness version](studio-functional-marketing-campaign.md) when the team wants a predictable, rules-based intake and drafting flow. Use this version when the campaign path changes often enough that generative orchestration is worth the credits.
 
@@ -51,7 +51,7 @@ Use the [standard-harness version](studio-functional-marketing-campaign.md) when
 Draft the agent's instructions before you build:
 
 ```
-Write the instructions for a Copilot Studio agent on the GitHub Copilot harness named
+Write the instructions for a Copilot Studio agent on the Microsoft Copilot harness named
 "Campaign Assistant" for [Company Name].
 
 The agent turns a campaign brief into:
@@ -70,9 +70,9 @@ This works because it designs outcome-focused instructions instead of trigger ph
 
 ## Step by step
 
-1. **Create the agent.** In Copilot Studio, create a new agent on the GitHub Copilot harness. In the **Build** tab, use the **instructions editor** for the agent's operating instructions and the **components panel** for knowledge and tools. Name it something the team will recognise, such as "Campaign Assistant."
+1. **Create the agent.** In Copilot Studio, create a new agent on the Microsoft Copilot harness. In the **Build** tab, use the **instructions editor** for the agent's operating instructions and the **components panel** for knowledge and tools. Name it something the team will recognise, such as "Campaign Assistant."
 2. **Write outcome-focused instructions.** Adapt the prompt above into instructions. Cover the agent's role, tone, boundaries, reasoning steps, knowledge by purpose, tool by purpose, and response format. Do not author "new campaign" or "draft a campaign" trigger phrases; this harness reads intent and plans the path generatively.
-3. **Confirm generative orchestration is on.** The GitHub Copilot harness is the autonomous, agentic harness: the planner decides which knowledge and tools to use for each request. Leave that behavior on so the agent can handle incomplete briefs and different channel mixes.
+3. **Confirm generative orchestration is on.** The Microsoft Copilot harness is the autonomous, agentic harness: the planner decides which knowledge and tools to use for each request. Leave that behavior on so the agent can handle incomplete briefs and different channel mixes.
 4. **Add the knowledge sources.** From the components panel, add brand guidelines, the messaging framework, the channel spec sheet, and the past-campaign library. Keep approved claims in a clear, authoritative source so the agent can separate grounded claims from `[VERIFY]` placeholders.
 5. **Add the campaign action.** If the standard build's optional Power Automate step is in scope, add the flow that logs the campaign to Planner, SharePoint, or your work-management tool and notifies reviewers in Teams. In the instructions, say when to use it: only after the user asks to log or route the campaign, and return a manual fallback if the connector fails.
 6. **Test the whole task in the Test pane.** Start with a realistic one-paragraph brief. Confirm the agent asks for missing essentials, creates the per-channel asset checklist, drafts within length limits, marks unverified claims `[VERIFY]`, and lists approvals needed. Each test run consumes credits, so keep the matrix tight.

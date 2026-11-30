@@ -1,10 +1,10 @@
 ---
-title: "Customer Support: Autonomous deflect-and-draft on the GitHub Copilot harness"
+title: "Customer Support: Autonomous deflect-and-draft on the Microsoft Copilot harness"
 description: Build a support agent that grounds answers, drafts human-reviewed replies, checks incidents, and routes edge cases without scripted topics.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin]
-tags: [copilot-studio, customer-support, deflection, escalation, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, customer-support, deflection, escalation, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Customer Support: Autonomous deflect-and-draft on the GitHub Copilot harness
+# Customer Support: Autonomous deflect-and-draft on the Microsoft Copilot harness
 
 > Give support agents a planner that checks approved content and known issues, drafts a reply, and escalates edge cases with a ticket update.
 
 **Stage:** Copilot Studio · **For:** Maker, IT Admin · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -35,7 +35,7 @@ updated: 2026-08-14
 
 Use this when support agents need more than search results. The work is to understand the customer question, retrieve an approved answer, check whether an active incident changes the answer, draft a send-ready reply, and escalate anything that is not grounded.
 
-The GitHub Copilot harness is useful here because the path changes by request. The planner can decide whether to use help content, macros, the known-issues feed, the routing guide, or the ticket action without you wiring every conversation branch.
+The Microsoft Copilot harness is useful here because the path changes by request. The planner can decide whether to use help content, macros, the known-issues feed, the routing guide, or the ticket action without you wiring every conversation branch.
 
 ## What you'll need
 
@@ -51,7 +51,7 @@ The GitHub Copilot harness is useful here because the path changes by request. T
 Run this in Copilot Chat before you build. It drafts the instructions for a deflect-and-draft agent that stays grounded and keeps humans in the send path.
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness named "Support Assistant" that helps support agents deflect common questions and draft replies.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness named "Support Assistant" that helps support agents deflect common questions and draft replies.
 
 Use these specifics:
 - Knowledge: [help center / KB], [approved response macros], [product FAQ], [known-issues feed], and [escalation routing guide].
@@ -71,7 +71,7 @@ This works because it makes the support rule explicit: grounded or escalate. The
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent named something like "Support Assistant." On the **Build** tab, use the **instructions editor** for the operating instructions and the **components panel** for knowledge, tools, and triggers.
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent named something like "Support Assistant." On the **Build** tab, use the **instructions editor** for the operating instructions and the **components panel** for knowledge, tools, and triggers.
 2. **Write the instructions around the outcome.** Set the role, tone, and boundaries: answer only from approved content, drafts are for humans to review, and no grounded answer means escalation. Spell out the reasoning steps: read the customer issue, check known issues, retrieve the approved answer, draft in the support voice, or route to the correct queue with a summary.
 3. **Confirm generative orchestration is on.** Keep generative orchestration enabled so the agent chooses the right knowledge and tool for each request. Do not wire trigger phrases; describe when each component should be used.
 4. **Add the support knowledge.** Add the help center, macros, product FAQ, known-issues feed, and escalation routing guide from the components panel. In the Test pane, ask a common question and a known-issue question and confirm the agent cites approved content.
@@ -92,7 +92,7 @@ tool in `tooling/screenshots/`._
 - **Measure the pilot.** Track draft acceptance, handle-time change, and true deflection before you scale.
 - **Graduate to Foundry when needed.** If the agent must face customers directly and take actions at scale, plan the Foundry version.
 
-> **Learn more.** See [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+> **Learn more.** See [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 > and the [Copilot Studio hub](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) on Microsoft Learn.
 
 ## Watch out for

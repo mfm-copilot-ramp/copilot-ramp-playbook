@@ -54,7 +54,7 @@
   var RATE_PAYG = 0.01;      // $/credit, pay-as-you-go
   var RATE_PREPAID = 0.008;  // $/credit, $200 / 25,000 prepaid pack
 
-  // ── Model-aware token pricing (GitHub Copilot harness only) ────────────────
+  // ── Model-aware token pricing (Microsoft Copilot harness only) ────────────────
   // Copilot Credits per 1,000 tokens, split by input / cached-input / cache-write / output.
   //
   // MODEL LIST = the models Copilot Studio actually exposes (Learn:
@@ -91,18 +91,18 @@
   ];
   var MODEL_DEFAULT = "claude-sonnet-4.6";
 
-  // ── Canonical GitHub-harness task cost model (shared by estimator + comparator) ──
+  // ── Canonical Microsoft Copilot harness task cost model (shared by estimator + comparator) ──
   // A "task" is one end-to-end multi-turn job. Its token cost is built from PER-TURN
   // quantities so the estimator and the comparator always agree:
   //   task_input  = turns × (harness overhead + payload read per turn)
   //   task_output = turns × output per turn
   // The harness overhead is the system prompt + tool schemas + instructions + running
   // context that EVERY agentic turn re-sends — typically large even for "simple" agents.
-  // Credits are floored to the published GitHub-harness Light-band minimum so no real
+  // Credits are floored to the published Microsoft Copilot harness Light-band minimum so no real
   // multi-turn task shows below Microsoft's published range. Directional planning model.
   var HARNESS_OVERHEAD_TOKENS = 15000;   // instructions + tools + re-sent context, per turn
   var TURNS_PER_TASK_DEFAULT = 6;        // user back-and-forths to finish one job
-  var GH_TASK_FLOOR = 100;               // published GitHub-harness Light band minimum (credits/task)
+  var GH_TASK_FLOOR = 100;               // published Microsoft Copilot harness Light band minimum (credits/task)
   // Payload READ per turn (grounding / files / context), by plain bucket. Anchors calibrated
   // so a typical agent lands within Microsoft's published bands (Light 100–300 · Medium 300–500 · Heavy >500).
   var PAYLOAD_PER_TURN = { little: 15000, some: 40000, large: 120000 };
@@ -132,7 +132,7 @@
     v = v || {};
     return Math.max(1, numOr(v.turns, numOr(v.conversationsPerTask, TURNS_PER_TASK_DEFAULT)));
   }
-  // Credits for one agentic TURN on the GitHub side (before floor).
+  // Credits for one agentic TURN on the Microsoft Copilot harness side (before floor).
   function ghTurnCredits(v) {
     v = v || {};
     var rate = modelRate(v.model);
@@ -261,9 +261,9 @@
   // A Microsoft 365 Copilot license can zero-rate interactive usage ONLY on the
   // standard harness and M365 Copilot (declarative) agents — internal key "chat",
   // formerly labelled the "Copilot chat harness" — and only for licensed employees (embedded).
-  // The GitHub Copilot harness is NEVER covered — every interaction (and building
+  // The Microsoft Copilot harness is NEVER covered — every interaction (and building
   // and testing) bills Copilot Credits regardless of license. See MS Learn:
-  // "Manage costs for agents powered by the GitHub Copilot harness".
+  // "Manage costs for agents powered by the Microsoft Copilot harness".
   function harnessCovered(harness) { return harness !== "github-copilot"; }
   function grossUsers(scale) { return Math.max(0, Math.round(scale.users || 0)); }
   function billedUsers(scale) {
@@ -273,7 +273,7 @@
       : scale.users;
     return Math.max(0, Math.round(n));
   }
-  // GitHub Copilot harness: Microsoft publishes NO per-action rate card for this harness — only
+  // Microsoft Copilot harness: Microsoft publishes NO per-action rate card for this harness — only
   // per-task credit RANGES by task complexity (Light 100–300 · Medium 300–500 · Heavy 500+), shown
   // ONLY in a diagram image on MS Learn ("Overview of billing for agents powered by the GitHub
   // Copilot harness"). A task BUNDLES LLM tokens + tools (knowledge/MCP) + the harness itself, so we
@@ -283,7 +283,7 @@
   var GH_TIER_RANGE = { simple: [100, 300], medium: [300, 500], complex: [500, 800] };
   var GH_TIERS = { simple: 200, medium: 400, complex: 650 };
   var GH_DEFAULTS = { tier: "medium", perTask: 400, buildRuns: 40 };
-  // A GitHub-harness "task" is a multistep reasoning run — NOT the same unit as a standard-harness
+  // A Microsoft Copilot harness "task" is a multistep reasoning run — NOT the same unit as a standard-harness
   // conversation/response. Users size volume in conversations, so we divide conversations by this
   // factor to estimate tasks (a task typically bundles several turns). Editable planning assumption.
   var CONV_PER_TASK = 4;
@@ -292,7 +292,7 @@
   function ghTierCredits(tier) {
     return Object.prototype.hasOwnProperty.call(GH_TIERS, tier) ? GH_TIERS[tier] : GH_TIERS[GH_DEFAULTS.tier];
   }
-  // Map a build-complexity t-shirt size to the published GitHub task tier, so the GitHub
+  // Map a build-complexity t-shirt size to the published harness task tier, so the harness
   // estimate follows the SCENARIO instead of always assuming the most expensive (Heavy) tier.
   // XS/S → Light (simple) · M → Medium · L/XL → Heavy (complex).
   function ghTierForSize(size) {
@@ -300,7 +300,7 @@
     if (size === "M") return "medium";
     return "complex"; // L, XL
   }
-  // Effective per-task credits on the GitHub harness. Precedence:
+  // Effective per-task credits on the Microsoft Copilot harness. Precedence:
   //   1) explicit (edited) per-task value wins;
   //   2) if a MODEL is selected → canonical token build-up (overhead + payload/turn × turns,
   //      floored to the published Light band). Tools/actions are NOT added on top: Microsoft's
@@ -353,7 +353,7 @@
     return { payg: credits * RATE_PAYG, prepaid: credits * RATE_PREPAID };
   }
 
-  // ── GitHub Copilot ⇄ M365 Copilot cost-structure comparator ────────────────
+  // ── Microsoft Copilot harness ⇄ standard / M365 engine cost-structure comparator ────────────────
   // Grounds the "which cost structure wins" question (Sugan's Token-vs-Credit doc):
   //   • M365 / Studio meters per EVENT — a grounded interaction ≈ generative answer (2)
   //     + tenant-graph grounding (10) = 12 credits, FLAT regardless of payload size.
@@ -371,7 +371,7 @@
     var hit = clamp01(numOr(v.cacheHitPct, 0) / 100);
     var overhead = numOr(v.harnessOverhead, HARNESS_OVERHEAD_TOKENS);
     var payload = payloadPerTurn(v);
-    // GitHub side — canonical per-turn + overhead task model, floored to the Light band.
+    // Microsoft Copilot harness side — canonical per-turn + overhead task model, floored to the Light band.
     var gh = ghTaskCredits(v);
     var outPerTurn = numOr(v.outputTokensPerTurn, numOr(v.outputTokens, Math.max(500, Math.round((overhead + payload) * 0.1))));
     // M365 side — per-event, payload-independent: generative (2) + grounding by TYPE.
@@ -382,7 +382,7 @@
     var grounding = GROUNDING[groundingType] != null ? GROUNDING[groundingType] : 0;
     var m365PerTurn = genAnswer + grounding;
     var m365PerJob = m365PerTurn * turns;
-    // Crossover — the PAYLOAD read per turn (excluding fixed overhead) at which one GitHub turn
+    // Crossover — the PAYLOAD read per turn (excluding fixed overhead) at which one Microsoft Copilot harness turn
     // costs the same as one M365 event. Below it GitHub is cheaper per turn; above it M365 is.
     var effInRate = rate.in * (1 - hit) + rate.cached * hit;
     var perKcost = effInRate + 0.1 * rate.out; // per 1K of (overhead + payload), assuming ~10% output
@@ -414,7 +414,7 @@
   var OUTPUT_LOW_RE = /\b(categori[sz]e(s|d)?|classif|routes?|route it|extract(s|ing)?|validate(s|d)?|look ?ups?|status|reset(s)?|creates? (a )?(ticket|record|incident|case))\b/;
   // Component-based per-turn payload: a knowledge-context base + breadth (a whole library) +
   // source to draft from + per-action tool context. Continuous (not three hard buckets) so
-  // genuinely-different agents get genuinely-different GitHub-harness costs, not one round number.
+  // genuinely-different agents get genuinely-different Microsoft Copilot harness costs, not one round number.
   function detectPayload(t, v) {
     v = v || {};
     // Explicit tokens or pages win (interpreted as PAYLOAD read per turn).
@@ -437,7 +437,7 @@
   }
   // High cache reuse: the agent re-sends the SAME context across many turns (system prompt +
   // tools + knowledge / conversation history), so most input is served from cache (~10x cheaper).
-  // This is the lever that can make the token-metered GitHub harness beat flat per-event M365 cost.
+  // This is the lever that can make the token-metered Microsoft Copilot harness beat flat per-event M365 cost.
   var CACHE_REUSE_RE = /\b(re-?us(e|es|ing|ed)|over and over|repeatedly|cached?|cache[- ]?hit|persistent context|long[- ]?running (chat|session|conversation|thread)|keeps? the same context|same (tenant )?(context|thread|conversation)|same context (over|across)|reusing the same)\b/;
   function detectCache(t) {
     if (CACHE_REUSE_RE.test(t)) return { pct: 90, why: "re-uses the same context across turns (mostly served from cache)" };
@@ -795,7 +795,7 @@
   }
 
   // ── Harness + model inference (Quick mode) ────────────────────────────────
-  // Recommend a harness (and, for the GitHub harness, a starting model) from the
+  // Recommend a harness (and, for the Microsoft Copilot harness, a starting model) from the
   // natural-language description + derived signals. Overridable; always returns a
   // plain-language rationale. Grounded in the harness definitions (Learn) + Sugan's
   // Token-vs-Credit examples (reasoning/large-context → GitHub; rule-based/one-tool → standard;
@@ -806,7 +806,7 @@
     v = v || {};
     var t = " " + String(text || "").toLowerCase() + " ";
     var gh = 0, std = 0, chat = 0, why = [];
-    // GitHub Copilot harness — reasoning-heavy / multistep / big-context.
+    // Microsoft Copilot harness — reasoning-heavy / multistep / big-context.
     var ghHits = (t.match(new RegExp(GH_SIGNAL_RE.source, "g")) || []).length;
     if (ghHits) { gh += 3 + ghHits; why.push("reasons through multi-step or changing problems"); }
     var steps = (v.actionsCount || 0) + (v.hasFlow ? 1 : 0) + (v.hasAI ? 1 : 0);
@@ -840,7 +840,7 @@
     else plainWhy = ghHits ? "It looks mostly rule-based, so the simpler engine keeps costs predictable." : "It looks like straightforward answers or a single set action.";
     return { harness: top, confidence: confidence, scores: scores, why: plainWhy };
   }
-  // Deep vs General starting model for the GitHub harness (overridable).
+  // Deep vs General starting model for the Microsoft Copilot harness (overridable).
   var DEEP_SIGNAL_RE = /\b(deep|complex reasoning|multi[- ]?step reasoning|troubleshoot|diagnos|analy[sz]e|analysis|investigat|research|synthesi[sz]e|contract (review|analysis)|policy analysis|case analysis|legal|underwrit|root cause|strategy|strategic)/;
   function inferModel(harness, text, v) {
     if (harness !== "github-copilot") return { model: null, tag: null, why: "Model only affects cost on the smart, multi-step engine." };
@@ -914,7 +914,7 @@
       why.users = users.why; why.interactions = interactions.why; why.deployment = deploy.why;
     }
 
-    // Infer the harness (and a starting model for the GitHub harness) from the description.
+    // Infer the harness (and a starting model for the Microsoft Copilot harness) from the description.
     // Recommendation only — the confirmation step lets the user change it.
     var harnessInf = inferHarness(t, v);
     v.harness = harnessInf.harness;
@@ -1473,10 +1473,10 @@
               autonomous: ["autonomous", "auto", "event", "event-driven", "eventdriven", "unattended", "trigger", "triggered", "batch", "background"] },
       hint: "Interactive = a person drives it. Autonomous = it fires on each event, no user." },
     { key: "harness", header: "Harness", type: "enum", applies: "all", def: "standard",
-      enum: { "github-copilot": ["github-copilot", "github copilot", "github", "githubcopilot", "autonomous harness", "generative harness", "agentic"],
+      enum: { "github-copilot": ["microsoft copilot harness", "microsoft copilot", "copilot harness", "mcs harness", "github-copilot", "github copilot", "github", "githubcopilot", "github copilot harness", "autonomous harness", "generative harness", "agentic"],
               "standard": ["standard", "topics", "topic", "topic-based", "classic", "rules", "rule-based"],
               "chat": ["chat", "copilot chat", "m365 chat", "bizchat", "extend copilot", "m365 copilot agent", "m365 copilot", "declarative", "declarative agent"] },
-      hint: "Copilot Studio engine. GitHub Copilot harness bills Copilot Credits for ALL usage and is never covered by an M365 Copilot license; standard/chat are covered in M365 channels for licensed users." },
+      hint: "Copilot Studio engine. Microsoft Copilot harness bills Copilot Credits for ALL usage and is never covered by an M365 Copilot license; standard/chat are covered in M365 channels for licensed users." },
     { key: "channel", header: "Channel", type: "enum", applies: "interactive", def: "chat",
       enum: { chat: ["chat", "text", "teams", "web", "message", "messaging"], voice: ["voice", "phone", "call", "telephony", "ivr"] },
       hint: "Interactive only. Voice turns cost more and add build effort." },
@@ -1533,10 +1533,10 @@
       actionsCount: 1, systemsCount: 2, hasContent: "Yes", hasAI: "No", hasFlow: "Yes", hasEscalation: "No",
       users: "", interactions: "", deployment: "", licensePct: "", events: 800, genAnswers: 1,
       description: "Extracts fields from scanned invoices, validates them and runs a Power Automate approval flow." },
-    { name: "Deal-desk agent (GitHub harness)", archetype: "Interactive", harness: "GitHub Copilot", channel: "Chat", knowledge: "Tenant graph",
+    { name: "Deal-desk agent (Microsoft Copilot harness)", archetype: "Interactive", harness: "Microsoft Copilot harness", channel: "Chat", knowledge: "Tenant graph",
       actionsCount: 3, systemsCount: 2, hasContent: "No", hasAI: "Yes", hasFlow: "No", hasEscalation: "Yes",
       users: 300, interactions: 8, deployment: "Embedded", licensePct: 80, events: "", genAnswers: "",
-      description: "Agentic deal-desk assistant on the GitHub Copilot harness that reasons over CRM + pricing to draft quotes. Every interaction bills Copilot Credits — never covered by an M365 Copilot license, even for the 80% who are licensed." }
+      description: "Agentic deal-desk assistant on the Microsoft Copilot harness that reasons over CRM + pricing to draft quotes. Every interaction bills Copilot Credits — never covered by an M365 Copilot license, even for the 80% who are licensed." }
   ];
 
   function impText(s) { return String(s == null ? "" : s).trim(); }
@@ -1709,7 +1709,7 @@
     var name = impText(obj && obj.name) || descName(obj && obj.description) || "Untitled scenario";
     var profile = deriveQuick(vars);
     var sizing = sizeFromDrivers(vars);
-    // GitHub Copilot harness has no per-task tier column on import, so derive the tier from the
+    // Microsoft Copilot harness has no per-task tier column on import, so derive the tier from the
     // scenario's build size (mirrors Quick's ghTierForSize) — otherwise ghPerTask defaults to the
     // priciest 'complex' tier for every row, over-pricing lighter agents.
     if (vars.harness === "github-copilot") {

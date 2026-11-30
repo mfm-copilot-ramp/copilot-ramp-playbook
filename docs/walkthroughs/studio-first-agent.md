@@ -25,7 +25,7 @@ updated: 2026-06-03
     predictable, and for Microsoft 365 Copilot–licensed users **it's covered inside Microsoft 365 channels**
     (no extra credits). That makes it the right, lowest-cost choice for structured, rules-based flows.
 
-    Reach for the **GitHub Copilot harness** instead when the job is a *complex, multi-step process* rules
+    Reach for the **Microsoft Copilot harness** instead when the job is a *complex, multi-step process* rules
     can't script cleanly: it **reasons through the whole goal on its own**, **retries and finds another path
     when a step fails**, works directly across your **Word, Excel, PowerPoint, and PDF** files, and keeps
     context with **skills and memory** — so you describe the outcome instead of wiring every branch. That

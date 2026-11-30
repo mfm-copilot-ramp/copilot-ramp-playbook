@@ -1,10 +1,10 @@
 ---
-title: "IT: Autonomous helpdesk triage on the GitHub Copilot harness"
+title: "IT: Autonomous helpdesk triage on the Microsoft Copilot harness"
 description: Build an IT triage agent that answers from the KB, gathers ticket fields, and raises clean helpdesk tickets with generative planning.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin]
-tags: [copilot-studio, it, helpdesk, triage, power-automate, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, it, helpdesk, triage, power-automate, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 3–4 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# IT: Autonomous helpdesk triage on the GitHub Copilot harness
+# IT: Autonomous helpdesk triage on the Microsoft Copilot harness
 
 > Let the planner decide whether to answer from the IT KB or collect category, urgency, description, and contact to raise a clean ticket.
 
 **Stage:** Copilot Studio · **For:** Maker, IT Admin · **Level:** Intermediate · **Time:** 3–4 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -50,7 +50,7 @@ That is a good fit for **generative orchestration**: the planner reads the user'
 Run this in Copilot Chat before you build. It drafts the outcome-focused instructions you will paste into the instructions editor.
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness named "IT Help" that triages employee IT requests end to end.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness named "IT Help" that triages employee IT requests end to end.
 
 Use these specifics:
 - Knowledge: [our IT SharePoint KB / uploaded IT KB articles], including password resets, VPN access, software requests, known issues, and how-to guides.
@@ -69,7 +69,7 @@ This works because it defines the outcome and the guardrails: answer from approv
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent named something like "IT Help." On the **Build** tab, use the **instructions editor** for the agent directions and the **components panel** for knowledge, tools, and triggers.
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent named something like "IT Help." On the **Build** tab, use the **instructions editor** for the agent directions and the **components panel** for knowledge, tools, and triggers.
 2. **Write the instructions as an operating model.** Include the role ("IT Help agent for [Company]"), tone (plain-language, calm, concise), boundaries (do not invent policy or promise an SLA not in the KB), the triage steps, and the response formats. Tell the agent to use the IT KB to answer self-service requests, use known-issues content before opening duplicates, and use the ticket tool only after it has the required fields and user confirmation.
 3. **Confirm generative orchestration is on.** Keep the agent in generative orchestration mode so it plans which knowledge and tools to use per request. Do not add trigger phrases for the triage flow; the instructions describe the outcome.
 4. **Add the IT knowledge source.** From the components panel, add the SharePoint KB or uploaded articles. Test a few top-20 requests in the **Test** pane — password reset, VPN access, and software install — and confirm the answers cite the right source before you add the action.
@@ -90,7 +90,7 @@ tool in `tooling/screenshots/`._
 - **Close the loop.** Add a Power Automate follow-up that messages the user when the ticket is resolved.
 - **Make it autonomous.** When the intake source is a form or mailbox, add an autonomous trigger after the manual pilot proves the triage plan is reliable.
 
-> **Learn more.** See [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+> **Learn more.** See [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 > and the [Copilot Studio hub](https://learn.microsoft.com/en-us/microsoft-copilot-studio/) on Microsoft Learn.
 
 ## Watch out for

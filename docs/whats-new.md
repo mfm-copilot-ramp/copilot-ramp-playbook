@@ -12,6 +12,26 @@ Updates to the Copilot Ramp Playbook — new walkthroughs, improvements, and str
 
 ## November 2026
 
+### Ignite accuracy pass — Microsoft Copilot harness, new rates, and cost controls
+*November 30, 2026*
+
+- **The GitHub Copilot harness is now the Microsoft Copilot harness.** Microsoft renamed Copilot Studio's
+  agentic engine. Every walkthrough, solution, the glossary, the [Credit Estimator](credit-estimator.md), and
+  the [cost comparator](compare.md) use the new name. Spreadsheets that still say "GitHub Copilot" in the
+  Harness column import exactly as before.
+- **[How Copilot Credits work](copilot-credits.md)** re-verified against Learn:
+    - **Premium AI tools** now bill **10 credits per 1,000 tokens** (the table used to say "100 credits per 10
+      responses"). Basic and standard tools show per-token rates too.
+    - The license's "No charge" **excludes the Microsoft Copilot harness**, which bills from the moment you
+      start building. One narrow exception covers generative answers in Agent Builder agents.
+    - **Enforcement detail**: 125% is measured at the tenant, agents are blocked mid-conversation,
+      pay-as-you-go environments keep running, and agent flows are enforced separately.
+    - **New: manage Copilot Studio spend from the Microsoft 365 admin center** with resource-based spending
+      policies per agent or environment.
+    - **New: Watching spend** — `/cost`, the Usage view, group plans, and which admin center shows what.
+    - We removed an unsupported claim of a fixed packs → P3 order. Microsoft now says only that prepaid
+      credits are used before pay-as-you-go.
+
 ### AI Builder end of life is now in effect
 *November 3, 2026*
 
@@ -87,19 +107,19 @@ into the Detailed calculator** so you can fine-tune from any starting point.
 
 ## August 2026
 
-### GitHub Copilot harness — refresh across walkthroughs, use cases, and the estimator
+### Microsoft Copilot harness — refresh across walkthroughs, use cases, and the estimator
 *August 14, 2026*
 
 Copilot Studio agents run on one of three **harnesses** (engines): the **standard** harness (authored
-topics/rules), the **Copilot chat** harness (extend Microsoft 365 Copilot), and the newer **GitHub Copilot
+topics/rules), the **Copilot chat** harness (extend Microsoft 365 Copilot), and the newer **Microsoft Copilot
 harness** (autonomous, generative orchestration). This release makes that choice — and its real cost —
 first-class:
 
 - **[Pick the engine](pick-the-engine.md)** now shows a **"Covered by your M365 Copilot license?"** row and a
   factual "where it's heading" note. The standard and chat harnesses are covered in Microsoft 365 channels;
-  the **GitHub Copilot harness is never covered** — it bills Copilot Credits for *all* usage.
-- A new flagship, **[Build a generative agent on the GitHub Copilot harness](walkthroughs/studio-generative-agent.md)**,
-  is now Stage 6's Week-1 habit — plus **9 GitHub-harness "twin" walkthroughs** of the multi-step functional
+  the **Microsoft Copilot harness is never covered** — it bills Copilot Credits for *all* usage.
+- A new flagship, **[Build a generative agent on the Microsoft Copilot harness](walkthroughs/studio-generative-agent.md)**,
+  is now Stage 6's Week-1 habit — plus **9 Microsoft Copilot harness "twin" walkthroughs** of the multi-step functional
   use cases, each kept alongside its standard-harness version and cross-linked.
 - Every Studio walkthrough and solution template is now **tagged with its harness**, with a benefit-forward
   callout and the honest cost/coverage tradeoff.
@@ -107,14 +127,14 @@ first-class:
   consumption vs. net billable** side by side — modelling exactly what a Microsoft 365 Copilot license does
   and doesn't cover.
 
-### Credit Estimator — GitHub harness re-grounded to Microsoft's published tiers
+### Credit Estimator — Microsoft Copilot harness re-grounded to Microsoft's published tiers
 *August 18, 2026*
 
-Follow-up to the harness refresh: the GitHub Copilot harness estimate is now grounded **only** in what Microsoft
+Follow-up to the harness refresh: the Microsoft Copilot harness estimate is now grounded **only** in what Microsoft
 publishes. Microsoft prices this harness **per task by complexity** and publishes credit **ranges** — not a
 per-action rate card — so the estimator was reworked to match:
 
-- The per-action **grid is hidden** on the GitHub harness (it has no published basis there). A task is priced at an
+- The per-action **grid is hidden** on the Microsoft Copilot harness (it has no published basis there). A task is priced at an
   editable **credits-per-task** anchor seeded from a **complexity tier**: **Simple → Light (100–300) · Medium
   (300–500) · Complex → Heavy (&gt;500)**. Anchors sit toward the high end of each band to lean slightly
   conservative, and Heavy is open-ended (editable upward, no cap).

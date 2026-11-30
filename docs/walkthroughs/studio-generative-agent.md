@@ -1,10 +1,10 @@
 ---
-title: Build a generative agent on the GitHub Copilot harness
-description: 'Build a Copilot Studio agent on the GitHub Copilot harness: use generative orchestration to plan and run a multi-step task from instructions and tools.'
+title: Build a generative agent on the Microsoft Copilot harness
+description: 'Build a Copilot Studio agent on the Microsoft Copilot harness: use generative orchestration to plan and run a multi-step task from instructions and tools.'
 stage: studio
 harness: github-copilot
 roles: [maker]
-tags: [copilot-studio, github-copilot-harness, generative-orchestration, autonomous, credits]
+tags: [copilot-studio, microsoft-copilot-harness, generative-orchestration, autonomous, credits]
 level: intermediate
 time: 40 min
 status: walkthrough
@@ -12,23 +12,23 @@ prereqs: [copilot-studio-access, knowledge-source, publish-target]
 updated: 2026-08-14
 ---
 
-# Build a generative agent on the GitHub Copilot harness
+# Build a generative agent on the Microsoft Copilot harness
 
 > Stop wiring every branch by hand. Describe the outcome, give the agent knowledge and a
 > tool, and let it plan and run a multi-step task on its own.
 
 **Stage:** Copilot Studio · **For:** Maker · **Level:** Intermediate · **Time:** 40 min
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine. Reach for it when
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine. Reach for it when
     the job is a **complex, multi-step process** that rules can't script cleanly: it **reasons through the
     whole goal on its own**, **retries and finds another path when a step fails**, works directly across your
     **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of building every conversation path. That capability is why it's the engine
     to grow into.
 
-    The honest tradeoff, so you decide with open eyes: the GitHub Copilot harness bills **Copilot Credits for
+    The honest tradeoff, so you decide with open eyes: the Microsoft Copilot harness bills **Copilot Credits for
     all usage — building, testing, *and* running — and a Microsoft 365 Copilot license *never* covers it.**
     If your scenario is a predictable, rules-based flow, the [standard harness](studio-first-agent.md) does it
     for less and your M365 licenses already cover it inside Microsoft 365 channels.
@@ -41,7 +41,7 @@ the wall every rules-based agent eventually hits: the real task isn't one tidy c
 in, and *doing it* means checking a policy, looking something up, deciding what to do next, and acting — a
 different path each time. Authoring a topic for every branch stops scaling.
 
-This is the moment to step up to **generative orchestration** on the GitHub Copilot harness. Instead of
+This is the moment to step up to **generative orchestration** on the Microsoft Copilot harness. Instead of
 hand-built topics, an LLM planning layer reads the user's intent, breaks the request into steps, picks the
 right knowledge and tools, and executes the plan with the guardrails you set. You spend your time on clear
 **instructions** and the right **tools**, not on wiring flowcharts.
@@ -69,7 +69,7 @@ employee IT access requests end to end"]. Include:
 - The response format (concise, cite the policy, propose the next step)
 ```
 
-**Why this works:** on the GitHub Copilot harness you don't script the conversation — you describe the *goal*
+**Why this works:** on the Microsoft Copilot harness you don't script the conversation — you describe the *goal*
 and the *guardrails*, and the planner composes the steps. Good instructions reference only the tools and
 knowledge the agent actually has, use exact tool names, and describe knowledge sources by purpose rather than
 naming files. That's the whole craft: clear intent in, reliable plans out.
@@ -111,14 +111,14 @@ tool in `tooling/screenshots/`._
 - **[Estimate the credits before you scale.](../credit-estimator.md)** Because this harness bills for all
   usage, model the net cost at your real volume *before* you roll out widely.
 
-> **📚 Learn more.** See [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
-> and [Overview of billing for agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)
+> **📚 Learn more.** See [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+> and [Overview of billing for agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)
 > on Microsoft Learn — the source of truth for capabilities and billing.
 
 ## Watch out for
 
 - **Every action bills credits — including building and testing.** Unlike the standard harness (covered by an
-  M365 Copilot license in M365 channels), the GitHub Copilot harness meters *all* usage. Keep an eye on
+  M365 Copilot license in M365 channels), the Microsoft Copilot harness meters *all* usage. Keep an eye on
   test-run volume and set cost controls before a broad rollout.
 - **Vague instructions produce vague plans.** The planner is only as good as the intent you give it. Name the
   steps, the boundaries, and the response format — don't assume it will guess your process.
@@ -127,7 +127,7 @@ tool in `tooling/screenshots/`._
 
 ## Where this leads (going deeper)
 
-You've moved from *authoring conversations* to *describing outcomes* — the core shift the GitHub Copilot
+You've moved from *authoring conversations* to *describing outcomes* — the core shift the Microsoft Copilot
 harness enables. From here, make the agent **autonomous** with triggers, give it **more tools**, and nail the
 **publish + governance** story so it runs safely at scale. When low-code hits its ceiling, **Microsoft
 Foundry** ([Stage 7](../stages/stage-7-foundry.md)) is the pro-code frontier beyond.

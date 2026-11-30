@@ -81,7 +81,8 @@ Microsoft's [Copilot hub](https://learn.microsoft.com/en-us/copilot/) is the sou
   the agent reasons, what files it can touch, where you can publish it, and — critically — *how it bills and
   whether your existing licenses cover it*. Same builder, three engines today
   ([harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)):
-    - **GitHub Copilot harness** — autonomous and agentic: reasons through a goal step by step, retries,
+    - **Microsoft Copilot harness** (called the **GitHub Copilot harness** until late 2026; older material
+      and some Learn URLs still use that name) — autonomous and agentic: reasons through a goal step by step, retries,
       works with Word/Excel/PowerPoint/PDF files, and has skills and memory. The modern direction for
       complex, multi-step work. Bills **Copilot Credits for *all* usage — creation *and* runtime — and is
       *never* covered by a Microsoft 365 Copilot license.**
@@ -102,7 +103,7 @@ Microsoft's [Copilot hub](https://learn.microsoft.com/en-us/copilot/) is the sou
   example is a **Cowork recipe** ([Stage 3](stages/stage-3-cowork.md)). In **[Autopilots](stages/stage-5-autopilots.md)** — Microsoft's category of always-on agents —
   that same instinct is equipped onto **Autopilot** (formerly Microsoft Scout), so it draws on the capability
   in the background (private preview). Cowork (custom skills), the Scout desktop app (`SKILL.md` files), and
-  the GitHub Copilot harness all support reusable skills now. In **Copilot Studio**'s standard harness, *skill*
+  the Microsoft Copilot harness all support reusable skills now. In **Copilot Studio**'s standard harness, *skill*
   is a precise term for **one specific kind of tool** — an embedded pro-code agent (Bot Framework /
   Microsoft 365 Agents SDK) registered so your agent can call it; the connector actions, flows, and
   MCP tools in [Stage 6](stages/stage-6-studio.md) are **tools**, not skills. See the
@@ -145,7 +146,7 @@ Microsoft's [Copilot hub](https://learn.microsoft.com/en-us/copilot/) is the sou
 - **Interactive vs autonomous (billing regimes)** — *interactive* agents bill per user interaction; on the
   **standard harness** those interactions are **zero-rated for Microsoft 365 Copilot-licensed users inside
   Microsoft 365 channels**. *Autonomous / triggered* agents bill **per event**, with no license discount.
-  This regime interacts with your **[harness](#journey-concepts)** choice: the **GitHub Copilot harness is
+  This regime interacts with your **[harness](#journey-concepts)** choice: the **Microsoft Copilot harness is
   never license-covered** — every interaction consumes Copilot Credits regardless of license. Which regime
   *and* harness an agent uses usually dominates its bill.
 - **Build size (T-shirt)** — an XS → XL estimate of the *effort to build and own* an agent — **not** its

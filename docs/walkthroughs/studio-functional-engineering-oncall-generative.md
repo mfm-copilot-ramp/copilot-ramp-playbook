@@ -1,10 +1,10 @@
 ---
-title: "Engineering: Autonomous alert-to-runbook-to-escalation on the GitHub Copilot harness"
+title: "Engineering: Autonomous alert-to-runbook-to-escalation on the Microsoft Copilot harness"
 description: Build an on-call agent that matches alerts to runbooks, guides safe remediation, and escalates incidents with generative orchestration.
 stage: studio
 harness: github-copilot
 roles: [maker, developer, it-admin]
-tags: [copilot-studio, engineering, on-call, runbook, incident, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, engineering, on-call, runbook, incident, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 4–5 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Engineering: Autonomous alert-to-runbook-to-escalation on the GitHub Copilot harness
+# Engineering: Autonomous alert-to-runbook-to-escalation on the Microsoft Copilot harness
 
 > Turn an alert into a grounded runbook plan, safe step-by-step remediation, and the right escalation path without wiring every incident branch.
 
 **Stage:** Copilot Studio · **For:** Engineering teams, SREs, on-call responders · **Level:** Intermediate · **Time:** 4–5 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -34,7 +34,7 @@ updated: 2026-08-14
 ## When to use this
 
 Reach for this when an alert arrives and the responder has to search across runbooks, service ownership,
-dependencies, recent incidents, and escalation notes under pressure. The GitHub Copilot harness fits because
+dependencies, recent incidents, and escalation notes under pressure. The Microsoft Copilot harness fits because
 the agent can plan the response: identify the service, choose the closest runbook, guide one step at a time,
 and escalate when the documented path runs out.
 
@@ -57,7 +57,7 @@ topics.
 Use this to draft the agent's instructions before you build:
 
 ```
-Write outcome-focused instructions for a Copilot Studio agent on the GitHub Copilot harness.
+Write outcome-focused instructions for a Copilot Studio agent on the Microsoft Copilot harness.
 
 Use case: help on-call responders move from alert to runbook to escalation for [Company Name].
 The agent must:
@@ -75,14 +75,14 @@ Generative orchestration can plan the incident path while staying inside documen
 
 ## Step by step
 
-1. **Create the agent on the GitHub Copilot harness.** In Copilot Studio, create a new agent. On the
+1. **Create the agent on the Microsoft Copilot harness.** In Copilot Studio, create a new agent. On the
    **Build** tab, use the **instructions editor** for the on-call operating model and the **components panel**
    for knowledge, tools, and triggers.
 2. **Write the instructions around safety.** Define the agent's role, concise incident-response tone, and
    boundaries: it helps responders, never invents runbook steps, gates production-changing actions behind
    explicit confirmation, and escalates when confidence is low. Include the reasoning steps: identify service,
    match runbook, surface context, walk one step at a time, then escalate if needed.
-3. **Confirm generative orchestration is on.** The GitHub Copilot harness uses generative orchestration so the
+3. **Confirm generative orchestration is on.** The Microsoft Copilot harness uses generative orchestration so the
    planner chooses the right runbook, context, and tool for each alert. Do not author trigger phrases for
    specific alerts; describe when to use runbooks, service ownership data, and incident tools in the
    instructions.
@@ -143,5 +143,5 @@ move into Foundry's autonomous orchestration patterns.
 - [Pick the engine for the job](../pick-the-engine.md)
 - [Engineering On-Call Runbook Agent solution template](../solutions/engineering-oncall-runbook-agent.md)
 - [Stage 6 · Copilot Studio](../stages/stage-6-studio.md)
-- [Agents powered by the GitHub Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
+- [Agents powered by the Microsoft Copilot harness](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview)
 - [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)

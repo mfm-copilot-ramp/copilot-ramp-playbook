@@ -714,8 +714,8 @@ Estimate monthly **Copilot Credits** for **Copilot Studio agents** or **Copilot 
       <button type="button" class="qi-prompt-tab qi-prompt-tab--active" id="qi-prompt-tab-chat" aria-pressed="true" onclick="qiSetPromptVariant('chat')">Copilot Chat</button>
       <button type="button" class="qi-prompt-tab" id="qi-prompt-tab-cowork" aria-pressed="false" onclick="qiSetPromptVariant('cowork')">Cowork</button>
     </div>
-    <pre id="qi-copilot-prompt" style="white-space:pre-wrap; font-size:0.76rem; max-height:9.5em; overflow:auto; margin:0.15rem 0 0.3rem; padding:0.5rem 0.65rem; background:var(--md-default-bg-color); border:1px solid var(--md-default-fg-color--lightest); border-radius:4px;">You're helping me fill in the 'Scenarios' sheet of this Copilot Credit Estimator workbook, to paste back into the sheet. Use the prefilled 'Examples' sheet as the pattern and add one row per agent from my list below. Infer each column from my descriptions and leave a cell blank if it isn't implied — don't invent enum or number values. For the Harness column, use 'GitHub Copilot' for reasoning-heavy, multistep/agentic agents and 'Standard' for rule-based Q&A / topic agents.
-My agents (one per line — what it does, who uses it, how often, channel, knowledge, actions, and standard vs GitHub Copilot harness):
+    <pre id="qi-copilot-prompt" style="white-space:pre-wrap; font-size:0.76rem; max-height:9.5em; overflow:auto; margin:0.15rem 0 0.3rem; padding:0.5rem 0.65rem; background:var(--md-default-bg-color); border:1px solid var(--md-default-fg-color--lightest); border-radius:4px;">You're helping me fill in the 'Scenarios' sheet of this Copilot Credit Estimator workbook, to paste back into the sheet. Use the prefilled 'Examples' sheet as the pattern and add one row per agent from my list below. Infer each column from my descriptions and leave a cell blank if it isn't implied — don't invent enum or number values. For the Harness column, use 'Microsoft Copilot harness' for reasoning-heavy, multistep/agentic agents and 'Standard' for rule-based Q&A / topic agents.
+My agents (one per line — what it does, who uses it, how often, channel, knowledge, actions, and standard vs Microsoft Copilot harness):
 1)
 2)</pre>
     <div style="margin:0.2rem 0 0.35rem"><button type="button" class="em-chip" onclick="qiCopyPrompt()">&#128203; Copy prompt</button> <span class="em-export-status" id="em-export-status-qiprompt" role="status" aria-live="polite"></span></div>
@@ -1055,12 +1055,12 @@ hr.calc-divider { border: none; border-top: 1px solid var(--md-default-fg-color-
 <div class="section-label">Harness (Copilot Studio engine)</div>
 <div class="deploy-toggle" id="harness-toggle">
   <button type="button" id="harness-standard" data-harness="standard" class="deploy-btn active" onclick="setHarnessMode('standard')">Standard</button>
-  <button type="button" id="harness-github-copilot" data-harness="github-copilot" class="deploy-btn" onclick="setHarnessMode('github-copilot')">GitHub Copilot</button>
+  <button type="button" id="harness-github-copilot" data-harness="github-copilot" class="deploy-btn" onclick="setHarnessMode('github-copilot')">Microsoft Copilot</button>
   <button type="button" id="harness-chat" data-harness="chat" class="deploy-btn" onclick="setHarnessMode('chat')">Copilot chat</button>
 </div>
-<p class="deploy-hint" id="harness-hint">Standard &amp; Copilot chat are covered by an M365 Copilot license in M365 channels. The <strong>GitHub Copilot harness is never covered</strong> — every interaction bills credits, so net billable = gross.</p>
+<p class="deploy-hint" id="harness-hint">Standard &amp; Copilot chat are covered by an M365 Copilot license in M365 channels. The <strong>Microsoft Copilot harness is never covered</strong> — every interaction bills credits, so net billable = gross.</p>
 <div id="gh-realism" style="display:none;margin-top:.6rem">
-<div class="section-label" style="font-size:.72rem">Model — biggest cost factor (GitHub Copilot harness)</div>
+<div class="section-label" style="font-size:.72rem">Model — biggest cost factor (Microsoft Copilot harness)</div>
 <div class="calc-field" style="margin-bottom:.6rem">
   <select id="ghModel" onchange="onGhModelChange()"></select>
   <div class="hint" id="ghModel-hint">Only models Copilot Studio exposes. Pick a model to price the task on its tokens; choose <strong>No specific model</strong> for the model-blind published-band estimate.</div>
@@ -1068,7 +1068,7 @@ hr.calc-divider { border: none; border-top: 1px solid var(--md-default-fg-color-
 
 <!-- TIER MODE — no specific model: price off Microsoft's published per-task bands -->
 <div id="gh-tiermode">
-<div class="section-label" style="font-size:.72rem">Agentic task complexity — GitHub Copilot harness</div>
+<div class="section-label" style="font-size:.72rem">Agentic task complexity — Microsoft Copilot harness</div>
 <div class="deploy-toggle" id="gh-complexity" style="margin-bottom:.5rem">
   <button type="button" class="deploy-btn" data-c="simple" onclick="setGhComplexity('simple')">Simple · Light (100–300)</button>
   <button type="button" class="deploy-btn" data-c="medium" onclick="setGhComplexity('medium')">Medium (300–500)</button>
@@ -1107,7 +1107,7 @@ hr.calc-divider { border: none; border-top: 1px solid var(--md-default-fg-color-
 <div class="calc-field" style="margin-top:.5rem"><label for="ghBuildRuns">Build &amp; test runs (one-time)</label>
   <input type="number" id="ghBuildRuns" min="0" step="5" value="40" oninput="recalc()">
   <div class="hint">Building, testing &amp; evaluating consume credits before you publish.</div></div>
-<p class="deploy-hint">Microsoft bills the GitHub Copilot harness <strong>per task by complexity</strong> and publishes only credit <strong>ranges</strong> (Light 100–300 · Medium 300–500 · Heavy &gt;500) that bundle model tokens, tools, and the harness itself — <strong>not</strong> a per-action rate card. With no model picked, the tier anchors sit toward the high end to lean conservative; pick a model to price the exact token build-up instead. The per-action grid below doesn't apply on this harness, so it's hidden.</p>
+<p class="deploy-hint">Microsoft bills the Microsoft Copilot harness <strong>per task by complexity</strong> and publishes only credit <strong>ranges</strong> (Light 100–300 · Medium 300–500 · Heavy &gt;500) that bundle model tokens, tools, and the harness itself — <strong>not</strong> a per-action rate card. With no model picked, the tier anchors sit toward the high end to lean conservative; pick a model to price the exact token build-up instead. The per-action grid below doesn't apply on this harness, so it's hidden.</p>
 </div>
 </div>
 <hr class="calc-divider">
@@ -1295,7 +1295,7 @@ function detSetText(id, txt) {
   if (el) el.textContent = txt;
 }
 
-// Shared GitHub-harness per-task pricing for the Detailed calc — archetype-independent so
+// Shared Microsoft Copilot harness per-task pricing for the Detailed calc — archetype-independent so
 // BOTH the interactive (per-user) and autonomous (per-event) branches price a task the same
 // way: editable tier anchor when no model, or the canonical per-turn token build-up when a
 // model is chosen. Also refreshes the read-only "Credits per task (computed)" field.
@@ -1372,7 +1372,7 @@ function recalc() {
   var gh = ghDetailedPricing(totalCpud);
 
   if (autonomous) {
-    // ── Autonomous: each event is one run. GitHub harness prices per TASK; other harnesses
+    // ── Autonomous: each event is one run. Microsoft Copilot harness prices per TASK; other harnesses
     //    price per event from the row mix. Every event billed, no license coverage. ──
     var events = Math.max(0, parseFloat(document.getElementById('eventsPerMonth').value) || 0);
     var perUnit = gh.isGh ? gh.effCpud : totalCpud;
@@ -1390,7 +1390,7 @@ function recalc() {
     var covElA = document.getElementById('det-coverage');
     if (covElA) {
       if (gh.isGh) {
-        covElA.innerHTML = '<strong>GitHub Copilot harness — never license-covered.</strong> \u2248 <strong>' + fmt(perUnit) + '</strong> credits/task \u00d7 <strong>' + fmt(events) + '</strong> events/mo = <strong>' + fmt(monthlyC) + '</strong> credits / mo. One-time <strong>build &amp; test \u2248 ' + fmt(gh.buildTest) + '</strong> credits.';
+        covElA.innerHTML = '<strong>Microsoft Copilot harness — never license-covered.</strong> \u2248 <strong>' + fmt(perUnit) + '</strong> credits/task \u00d7 <strong>' + fmt(events) + '</strong> events/mo = <strong>' + fmt(monthlyC) + '</strong> credits / mo. One-time <strong>build &amp; test \u2248 ' + fmt(gh.buildTest) + '</strong> credits.';
       } else {
         covElA.innerHTML = '<strong>Autonomous \u2014 every event billed.</strong> No license coverage applies to event-driven runs: <strong>' + fmt(monthlyC) + '</strong> credits / mo.';
       }
@@ -1427,13 +1427,13 @@ function recalc() {
     document.getElementById('res-per-user').textContent        = fmt(perUser);
     var covEl = document.getElementById('det-coverage');
     if (covEl) {
-      var hName = harness === 'github-copilot' ? 'GitHub Copilot harness'
+      var hName = harness === 'github-copilot' ? 'Microsoft Copilot harness'
         : harness === 'chat' ? 'Copilot chat harness' : 'Standard harness';
       if (harness === 'github-copilot') {
         covEl.innerHTML = '<strong>' + hName + ' — never license-covered.</strong> \u2248 <strong>' + fmt(effCpud) + '</strong> credits/task. Microsoft publishes per-task ranges by complexity (Light 100–300 · Medium 300–500 · Heavy &gt;500) that bundle model tokens, tools &amp; the harness — not a per-action rate card. Net billable = gross = <strong>' + fmt(grossC) + '</strong> credits / mo. One-time <strong>build &amp; test \u2248 ' + fmt(buildTest) + '</strong> credits.';
       } else if (covered && grossC - monthlyC > 0.5) {
         var pct = grossC > 0 ? Math.round((1 - monthlyC / grossC) * 100) : 0;
-        covEl.innerHTML = '<strong>' + hName + ' — covered in M365 channels.</strong> Gross <strong>' + fmt(grossC) + '</strong> \u2192 net billable <strong>' + fmt(monthlyC) + '</strong> credits / mo (' + pct + '% zero-rated, ' + fmt(licensed) + ' licensed users). On the GitHub Copilot harness, or standalone, you would pay the full ' + fmt(grossC) + '.';
+        covEl.innerHTML = '<strong>' + hName + ' — covered in M365 channels.</strong> Gross <strong>' + fmt(grossC) + '</strong> \u2192 net billable <strong>' + fmt(monthlyC) + '</strong> credits / mo (' + pct + '% zero-rated, ' + fmt(licensed) + ' licensed users). On the Microsoft Copilot harness, or standalone, you would pay the full ' + fmt(grossC) + '.';
       } else {
         covEl.innerHTML = '<strong>' + hName + '.</strong> No license coverage applies here (standalone channel or 0% licensed) \u2014 net billable = gross = <strong>' + fmt(grossC) + '</strong> credits / mo.';
       }
@@ -1504,7 +1504,7 @@ function setHarnessMode(mode) {
   var gh = document.getElementById('gh-realism');
   if (gh) gh.style.display = (mode === 'github-copilot') ? 'block' : 'none';
   if (mode === 'github-copilot') { populateGhModel(); }
-  // Per-action grid does not apply on the GitHub harness — hide it entirely there.
+  // Per-action grid does not apply on the Microsoft Copilot harness — hide it entirely there.
   var isGh = mode === 'github-copilot';
   ['grid-section-label', 'grid-voice-hint', 'grid-wrap'].forEach(function (id) {
     var el = document.getElementById(id);
@@ -1527,7 +1527,7 @@ function markGhCustom() {
   var box = document.getElementById('gh-complexity');
   if (box) Array.prototype.forEach.call(box.querySelectorAll('.deploy-btn'), function (b) { b.classList.remove('active'); });
 }
-// Populate the Detailed-mode GitHub-harness model picker from the Copilot Studio catalog.
+// Populate the Detailed-mode Microsoft Copilot harness model picker from the Copilot Studio catalog.
 function populateGhModel() {
   var sel = document.getElementById('ghModel');
   if (!sel || !window.EstimatorCore || !window.EstimatorCore.MODEL_ORDER) return;
@@ -1867,9 +1867,9 @@ recalc();
 
 ---
 
-## Not sure GitHub Copilot is the right engine?
+## Not sure the Microsoft Copilot harness is the right engine?
 
-For a *could-go-either-way* agent, the deciding factor is often **cost structure**, not features — GitHub Copilot bills per **token** (grows with payload) while Microsoft 365 / Copilot Studio bills per **event** (flat per turn). The **[Cost Structure Comparator](compare.md)** shows which wins for your workload shape and where the crossover sits.
+For a *could-go-either-way* agent, the deciding factor is often **cost structure**, not features — the Microsoft Copilot harness bills per **token** (grows with payload) while Microsoft 365 / Copilot Studio bills per **event** (flat per turn). The **[Cost Structure Comparator](compare.md)** shows which wins for your workload shape and where the crossover sits.
 
 ??? info "Building a customer-facing voice or chat agent? (Customer Conversation harness)"
     Copilot Studio's newer **Customer Conversation harness** — customer service over web chat or a phone number,
@@ -1903,13 +1903,13 @@ Reference material — the credit billing rules and a full how-to for every mode
 ??? info "How Copilot Credits are billed — rates & licensing"
     Rates are sourced from the **[Microsoft Copilot Studio Billing rates and management](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management)** docs. Each agent turn may combine multiple features (e.g. a generative answer with tenant graph grounding = 2 + 10 = 12 credits).
 
-    **Key licensing rule:** For **employee-facing** agents on the **standard harness**, users with an **M365 Copilot license accrue zero credits** when the agent runs under their own authenticated identity (for example in Microsoft 365 Copilot Chat, Teams, or SharePoint) — as of October 2026 Microsoft's rate table shows **"No charge" for every standard-harness feature** for licensed users, within fair use. Only unlicensed users generate credit consumption. When deployed to an *external or anonymous channel* (public website / web widget, customer-facing app, etc.), **all users are charged credits**. Use the **Deployment type** toggle in the Detailed mode to model the correct scenario. **The *GitHub Copilot* and *Customer Conversation* harnesses are never covered.** Pick the **Harness** in either mode and the estimator shows **gross consumption vs. net billable** side by side. *(The estimator's "Copilot chat" harness option reflects older guidance and is being retired — Microsoft now lists three harnesses: GitHub Copilot, Customer Conversation, and standard.)*
+    **Key licensing rule:** For **employee-facing** agents on the **standard harness**, users with an **M365 Copilot license accrue zero credits** when the agent runs under their own authenticated identity (for example in Microsoft 365 Copilot Chat, Teams, or SharePoint) — as of October 2026 Microsoft's rate table shows **"No charge" for every standard-harness feature** for licensed users, within fair use. Only unlicensed users generate credit consumption. When deployed to an *external or anonymous channel* (public website / web widget, customer-facing app, etc.), **all users are charged credits**. Use the **Deployment type** toggle in the Detailed mode to model the correct scenario. **The *Microsoft Copilot* and *Customer Conversation* harnesses are never covered.** Pick the **Harness** in either mode and the estimator shows **gross consumption vs. net billable** side by side. *(The estimator's "Copilot chat" harness option reflects older guidance and is being retired — Microsoft now lists three harnesses: GitHub Copilot, Customer Conversation, and standard.)*
 
     ??? note "Zero-rating exceptions"
         A few official cases where a Microsoft 365 Copilot license does **not** zero-rate usage (per the billing-rate footnotes):
 
-        - **GitHub Copilot harness agents** are **never** covered by a Microsoft 365 Copilot license — every interaction, *plus building and testing the agent*, bills Copilot Credits regardless of channel. Only the **standard** harness is zero-rated. Use the **Harness** selector to model it. Microsoft bills this harness **per task by complexity** and shows credit **ranges** only in a diagram on its [billing overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview) — **Light 100–300 · Medium 300–500 · Heavy &gt;500**, treat as illustrative — that bundle model tokens, tools, and the harness itself (there is **no per-action rate card** for this harness, so the estimator hides the per-action grid and prices a task at an editable **credits-per-task** anchor seeded from the tier). The anchors sit toward the high end of each band to lean slightly conservative, and Heavy is open-ended (editable upward, no cap). A one-time **build &amp; test** cost is added on top.
-        - **Model choice is the largest single cost driver on the GitHub Copilot harness.** The published tier bands are model-blind, but the LLM-token cost of a task swings roughly **10–20×** between a lightweight model and a frontier/reasoning model. In **Quick** mode (open **Edit all variables**) or **Detailed** mode, pick a **Model** to switch the per-task estimate from the flat tier anchor to a **per-turn token build-up**: `credits/task ≈ turns × ((overhead + payload) × in-rate + output × out-rate) ÷ 1,000`, floored to Microsoft's published Light band (100), priced per model and net of a **cache-hit %** lever (re-sent context bills at ~10% of fresh input — the dominant way to control agentic burn). This is the **same engine as the standalone comparator**. Model rates are derived from GitHub Copilot's published per-1M-token pricing converted at 1 credit = $0.01, and remain **directional** — verify before quoting. Choose **No specific model** for the published-band estimate.
+        - **Microsoft Copilot harness agents** are **never** covered by a Microsoft 365 Copilot license — every interaction, *plus building and testing the agent*, bills Copilot Credits regardless of channel. Only the **standard** harness is zero-rated. Use the **Harness** selector to model it. Microsoft bills this harness **per task by complexity** and shows credit **ranges** only in a diagram on its [billing overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview) — **Light 100–300 · Medium 300–500 · Heavy &gt;500**, treat as illustrative — that bundle model tokens, tools, and the harness itself (there is **no per-action rate card** for this harness, so the estimator hides the per-action grid and prices a task at an editable **credits-per-task** anchor seeded from the tier). The anchors sit toward the high end of each band to lean slightly conservative, and Heavy is open-ended (editable upward, no cap). A one-time **build &amp; test** cost is added on top.
+        - **Model choice is the largest single cost driver on the Microsoft Copilot harness.** The published tier bands are model-blind, but the LLM-token cost of a task swings roughly **10–20×** between a lightweight model and a frontier/reasoning model. In **Quick** mode (open **Edit all variables**) or **Detailed** mode, pick a **Model** to switch the per-task estimate from the flat tier anchor to a **per-turn token build-up**: `credits/task ≈ turns × ((overhead + payload) × in-rate + output × out-rate) ÷ 1,000`, floored to Microsoft's published Light band (100), priced per model and net of a **cache-hit %** lever (re-sent context bills at ~10% of fresh input — the dominant way to control agentic burn). This is the **same engine as the standalone comparator**. Model rates are derived from GitHub Copilot's published per-1M-token pricing converted at 1 credit = $0.01, and remain **directional** — verify before quoting. Choose **No specific model** for the published-band estimate.
         - **Computer-Using Agent (CUA) actions** are **not** included in the Microsoft 365 Copilot license — they bill at the agent-action rate (5 credits) even for licensed users.
         - **Agent flow actions** are "no charge" for licensed users **only** when the flow uses the *"When an agent calls the flow"* trigger. Agent flows on any other trigger consume credits at the standard rate.
         - **Generative answers** are zero-rated on Microsoft 365 surfaces / in Agent Builder only when they run **without** tenant-graph grounding — tenant-graph grounding always meters (10 credits/message).

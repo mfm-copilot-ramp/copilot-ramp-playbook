@@ -454,9 +454,9 @@ trade-offs of each. It's the [decision tree](decision-tree.md), made clickable a
       ? '<div class="pw-handoff">' +
           '<div class="pw-handoff-badge">Close call \u2014 let cost decide</div>' +
           '<p>Your top two surfaces scored nearly even, so the deciding factor is likely <b>cost structure</b>, not fit. ' +
-          'GitHub-harness / token-metered tools get pricey on big payloads; event-metered Studio gets pricey on many turns. ' +
+          'Microsoft Copilot harness / token-metered tools get pricey on big payloads; event-metered Studio gets pricey on many turns. ' +
           'We\u2019ve pre-filled a side-by-side from your answers.</p>' +
-          '<a class="pw-cta secondary" href="' + cmpHref + '">Compare GitHub vs M365 cost structures \u2192</a>' +
+          '<a class="pw-cta secondary" href="' + cmpHref + '">Compare Microsoft Copilot harness vs standard engine costs \u2192</a>' +
         '</div>'
       : "";
     card.innerHTML =

@@ -15,7 +15,7 @@ tailored `NEXT-STEPS.md` inside the `.zip`.
 
 There are **two build targets**, and they behave differently after import:
 
-| | **GitHub harness** (new) | **Standard harness** (classic) |
+| | **Microsoft Copilot harness** (new) | **Standard harness** (classic) |
 |---|---|---|
 | Shape | Instructions‑first, **no topics**; connector **Tools**, **Skills**, and a scaffold **Knowledge doc** | System **topics** + a generative orchestration component + a knowledge reference |
 | Model | Generative (e.g. Claude Sonnet) | Classic generative orchestration |
@@ -72,7 +72,7 @@ behavior — not a defect of the starter.
 
 ## 4. Point knowledge at real content
 
-- **GitHub harness** ships a **scaffold knowledge `.docx`** so the agent can answer the moment it
+- **Microsoft Copilot harness** ships a **scaffold knowledge `.docx`** so the agent can answer the moment it
   imports. Open **Knowledge** and replace it with your real files or a live source.
 - **Standard harness** references a **placeholder** site when your description didn't include a link.
   Open **Knowledge** and point it at your real site. Until then it answers from the model's general
@@ -89,7 +89,7 @@ After changing knowledge, **Publish** again so it re‑indexes.
 - **Auth mode — User vs Maker.** Connector tools default to **User** (each end user connects their own
   account). Switch a tool to **Maker** (Tool → **Details** → **Authentication mode**) to use **one
   shared connection** for everyone — simplest for demos and internal agents.
-- **Where the agent opens.** New/GitHub agents live at `…/agents/{id}/canvas`; classic agents at
+- **Where the agent opens.** New (Microsoft Copilot harness) agents live at `…/agents/{id}/canvas`; classic agents at
   `…/bots/{id}/overview`. A `…/bots/{id}` link on a new agent shows a "link is broken" page — that's a
   URL mismatch, not a broken agent.
 - **Publish before real use.** The Test pane works pre‑publish; end‑user channels need a **Publish**.
@@ -108,7 +108,7 @@ After changing knowledge, **Publish** again so it re‑indexes.
    **Connections** step binds them.
 4. **Placeholder knowledge** must be replaced, or the agent grounds on general LLM knowledge only.
 5. **Skills are new‑experience only.** A classic export silently drops requested skills — regenerate
-   with the **GitHub harness** to keep them.
+   with the **Microsoft Copilot harness** to keep them.
 6. **Re‑publish after any change** to instructions, tools, or knowledge.
 
 ## 7. FAQ
@@ -140,7 +140,7 @@ use `…/agents/{id}/canvas`.
 Both harnesses import with zero missing dependencies into an environment with Copilot Studio
 provisioned. If you hit one, confirm the target environment has Copilot Studio enabled.
 
-**New (GitHub) vs Standard harness — which should I pick?**
-The Agent Builder recommends one from your description (generative/multi‑tool → GitHub; simple Q&A →
+**New (Microsoft Copilot harness) vs Standard harness — which should I pick?**
+The Agent Builder recommends one from your description (generative/multi‑tool → Microsoft Copilot harness; simple Q&A →
 Standard). You can flip the toggle before download. See the [Cost Structure Comparator](compare.md) for
 cost differences.

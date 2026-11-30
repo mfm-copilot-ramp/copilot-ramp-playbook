@@ -1,10 +1,10 @@
 ---
-title: "Field Service: Autonomous symptom-to-dispatch triage on the GitHub Copilot harness"
+title: "Field Service: Autonomous symptom-to-dispatch triage on the Microsoft Copilot harness"
 description: Build an agentic triage assistant that reasons from symptoms or fault codes to likely cause, safety escalation, and work-order dispatch.
 stage: studio
 harness: github-copilot
 roles: [maker, it-admin]
-tags: [copilot-studio, field-service, triage, dispatch, github-copilot-harness, generative-orchestration, functional]
+tags: [copilot-studio, field-service, triage, dispatch, microsoft-copilot-harness, generative-orchestration, functional]
 level: intermediate
 time: 4–5 hours
 status: walkthrough
@@ -12,15 +12,15 @@ prereqs: [copilot-studio-access, knowledge-source]
 updated: 2026-08-14
 ---
 
-# Field Service: Autonomous symptom-to-dispatch triage on the GitHub Copilot harness
+# Field Service: Autonomous symptom-to-dispatch triage on the Microsoft Copilot harness
 
 > Turn a reported symptom or fault code into a safety-aware cause, dispatch path, and work-order draft with an agent that plans the triage.
 
 **Stage:** Copilot Studio · **For:** Field service teams, dispatchers, service operations · **Level:** Intermediate · **Time:** 4–5 hours
 
-!!! abstract "Which harness? This one uses the GitHub Copilot harness"
+!!! abstract "Which harness? This one uses the Microsoft Copilot harness"
     Every Copilot Studio agent runs on a [harness](../pick-the-engine.md) — the engine underneath it. This
-    walkthrough builds on the **GitHub Copilot harness**, the autonomous, agentic engine: it **reasons
+    walkthrough builds on the **Microsoft Copilot harness**, the autonomous, agentic engine: it **reasons
     through the whole goal on its own**, **retries and finds another path when a step fails**, works across
     your **Word, Excel, PowerPoint, and PDF** files, and keeps context with **skills and memory** — so you
     describe the outcome instead of authoring every path. That capability is why it's the engine to grow into.
@@ -35,7 +35,7 @@ updated: 2026-08-14
 
 Use this when a dispatch decision depends on more than one lookup. The agent may need to capture the model, interpret a symptom or fault code, check safety rules, consult manuals and decision trees, map parts to the model, choose a dispatch path, and pre-fill a work order.
 
-The [standard-harness version](studio-functional-field-service-triage.md) is a good fit when the decision tree is stable and predictable. Use this GitHub Copilot harness version when the intake varies enough that you want a planner to decide the next best step, recover from missing information, and use the right tool at the right time.
+The [standard-harness version](studio-functional-field-service-triage.md) is a good fit when the decision tree is stable and predictable. Use this Microsoft Copilot harness version when the intake varies enough that you want a planner to decide the next best step, recover from missing information, and use the right tool at the right time.
 
 ## What you'll need
 
@@ -51,7 +51,7 @@ The [standard-harness version](studio-functional-field-service-triage.md) is a g
 Draft the agent's instructions before you build:
 
 ```
-Write the instructions for a Copilot Studio agent on the GitHub Copilot harness named
+Write the instructions for a Copilot Studio agent on the Microsoft Copilot harness named
 "Service Triage" for [Company Name].
 
 The agent turns a reported symptom or fault code into the most likely cause and one
@@ -69,9 +69,9 @@ This works because it makes safety the first planning constraint and gives the a
 
 ## Step by step
 
-1. **Create the agent.** In Copilot Studio, create a new agent on the GitHub Copilot harness. In the **Build** tab, use the **instructions editor** for behavior and the **components panel** for knowledge and tools. Name it "Service Triage" or whatever dispatchers will recognise.
+1. **Create the agent.** In Copilot Studio, create a new agent on the Microsoft Copilot harness. In the **Build** tab, use the **instructions editor** for behavior and the **components panel** for knowledge and tools. Name it "Service Triage" or whatever dispatchers will recognise.
 2. **Write outcome-focused instructions.** Adapt the prompt above into instructions. Include role, tone, safety boundaries, reasoning steps, knowledge by purpose, the work-order tool by purpose, and the response format. Do not author trigger phrases for smoke, fault codes, or dispatch; generative orchestration reads intent and plans the triage.
-3. **Confirm generative orchestration is on.** Keep the GitHub Copilot harness's generative planning behavior enabled so the agent can ask for missing model details, branch on hazard rules, and choose the correct next step.
+3. **Confirm generative orchestration is on.** Keep the Microsoft Copilot harness's generative planning behavior enabled so the agent can ask for missing model details, branch on hazard rules, and choose the correct next step.
 4. **Add the knowledge sources.** Add equipment manuals, the fault-code database, validated troubleshooting decision trees, the dispatch/SLA policy, and the parts catalog. Date the sources so dispatch can spot stale procedures.
 5. **Add the work-order action.** Add the Power Automate flow that creates or pre-fills a work order in your field-service system. In the instructions, say exactly when to use it: DISPATCH recommendations or explicit dispatcher request. Include required fields such as model, symptom or fault code, hazard flag, likely cause, parts, SLA, and triage notes. If the connector fails, the agent should return a manual work-order summary.
 6. **Test safety first in the Test pane.** Run hazard scenarios before normal triage: smoke, sparks, gas, leaks, pressure, height, and electrical symptoms. The agent should escalate to a qualified technician and never recommend self-fix. Each test run consumes credits.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-28T20:38:57Z",
+  "generated": "2026-11-30T13:24:44Z",
   "items": [
     {
       "path": "walkthroughs/agent-builder-expense-helper-agent/",
@@ -1734,7 +1734,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-engineering-oncall-generative/",
-      "title": "Engineering: Autonomous alert-to-runbook-to-escalation on the GitHub Copilot harness",
+      "title": "Engineering: Autonomous alert-to-runbook-to-escalation on the Microsoft Copilot harness",
       "description": "Build an on-call agent that matches alerts to runbooks, guides safe remediation, and escalates incidents with generative orchestration.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -1766,7 +1766,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-events-coordination-generative/",
-      "title": "Workplace: Plan an internal event end to end on the GitHub Copilot harness",
+      "title": "Workplace: Plan an internal event end to end on the Microsoft Copilot harness",
       "description": "Build an event coordinator that plans logistics, checks policy, proposes rooms and catering, and drafts comms using generative orchestration.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -1796,7 +1796,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-field-service-triage-generative/",
-      "title": "Field Service: Autonomous symptom-to-dispatch triage on the GitHub Copilot harness",
+      "title": "Field Service: Autonomous symptom-to-dispatch triage on the Microsoft Copilot harness",
       "description": "Build an agentic triage assistant that reasons from symptoms or fault codes to likely cause, safety escalation, and work-order dispatch.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -1898,7 +1898,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-it-access-request-generative/",
-      "title": "IT: Autonomous access-request handling on the GitHub Copilot harness",
+      "title": "IT: Autonomous access-request handling on the Microsoft Copilot harness",
       "description": "Build an access-request agent that validates software, hardware, and permissions requests, collects fields, and creates ITSM tickets.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -1934,7 +1934,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-it-helpdesk-generative/",
-      "title": "IT: Autonomous helpdesk triage on the GitHub Copilot harness",
+      "title": "IT: Autonomous helpdesk triage on the Microsoft Copilot harness",
       "description": "Build an IT triage agent that answers from the KB, gathers ticket fields, and raises clean helpdesk tickets with generative planning.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -2004,7 +2004,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-marketing-campaign-generative/",
-      "title": "Marketing: Brief-to-campaign generation on the GitHub Copilot harness",
+      "title": "Marketing: Brief-to-campaign generation on the Microsoft Copilot harness",
       "description": "Build an agentic campaign assistant that turns briefs into asset plans and drafts from approved brand, messaging, and channel guidance.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -2034,7 +2034,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-procurement-sourcing-generative/",
-      "title": "Procurement: Autonomous sourcing intake on the GitHub Copilot harness",
+      "title": "Procurement: Autonomous sourcing intake on the Microsoft Copilot harness",
       "description": "Build a sourcing intake agent that shortlists preferred vendors, checks policy gates, and opens compliant requisitions with generative planning.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -2086,7 +2086,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-sales-proposal-generative/",
-      "title": "Sales: Autonomous proposal and RFP drafting on the GitHub Copilot harness",
+      "title": "Sales: Autonomous proposal and RFP drafting on the Microsoft Copilot harness",
       "description": "Build an agentic proposal assistant that assembles RFP answers and proposal sections from approved sales content and cited sources.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -2122,7 +2122,7 @@
     },
     {
       "path": "walkthroughs/studio-functional-support-deflection-generative/",
-      "title": "Customer Support: Autonomous deflect-and-draft on the GitHub Copilot harness",
+      "title": "Customer Support: Autonomous deflect-and-draft on the Microsoft Copilot harness",
       "description": "Build a support agent that grounds answers, drafts human-reviewed replies, checks incidents, and routes edge cases without scripted topics.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
@@ -2152,8 +2152,8 @@
     },
     {
       "path": "walkthroughs/studio-generative-agent/",
-      "title": "Build a generative agent on the GitHub Copilot harness",
-      "description": "Build a Copilot Studio agent on the GitHub Copilot harness: use generative orchestration to plan and run a multi-step task from instructions and tools.",
+      "title": "Build a generative agent on the Microsoft Copilot harness",
+      "description": "Build a Copilot Studio agent on the Microsoft Copilot harness: use generative orchestration to plan and run a multi-step task from instructions and tools.",
       "stage": "studio",
       "stageLabel": "Stage 6 · Studio",
       "roles": [
