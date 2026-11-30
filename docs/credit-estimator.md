@@ -111,7 +111,16 @@ body.ce-modal-lock{overflow:hidden}
     modal.querySelectorAll('[data-ce-close]').forEach(function(b){b.addEventListener('click',close);});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc')close();});
     var seen;try{seen=localStorage.getItem(KEY);}catch(e){seen='1';}
-    if(!seen)open('auto');
+    if(seen)return;
+    // Never stack the intro on top of the cookie-consent banner (two overlays block the tool).
+    // Material reloads the page after a consent choice, so the intro auto-opens on that load;
+    // the submit listener is a fallback in case the reload doesn't happen.
+    var consentForm=document.getElementById('__consent');
+    var consentPending=false;
+    try{ consentPending=!!consentForm&&typeof __md_get==='function'&&!__md_get('__consent'); }catch(e){}
+    if(!consentPending){ open('auto'); return; }
+    var f=document.forms&&document.forms.consent;
+    if(f)f.addEventListener('submit',function(){ setTimeout(function(){ var s;try{s=localStorage.getItem(KEY);}catch(e){s='1';} if(!s)open('auto'); },600); });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
   else init();
