@@ -251,7 +251,7 @@ Cowork is **generally available** (since June 16, 2026), **off by default**, and
 ??? info "Keep an eye on the meter"
     - Type **`/cost`** in Cowork to see the approximate credits the current task has used and how much of your
       monthly limit is left. It's free to run — but you can't check cost *before* running a task
-      ([credit usage for Cowork tasks](https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost)).
+      ([credit usage for Cowork tasks](https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost)).
     - Hit your limit? Request more from inside Cowork; the request goes to your admin.
     - Planning a rollout? Use the [Credit Estimator → Copilot Cowork](../credit-estimator.md) or Microsoft's
       [Cowork cost estimator spreadsheet](https://aka.ms/CustomerCoworkEstimator).
