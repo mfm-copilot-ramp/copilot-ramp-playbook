@@ -133,7 +133,7 @@ STAGE_SECTIONS = {
 # Title keywords → stage, checked in order (most specific first). Used when the Watcher's
 # category is the feed-level default ("cross-journey"), e.g. every M365 Roadmap item.
 TITLE_STAGE_RULES = [
-    (r"copilot studio|agent flow|power automate|power apps|power pages|dataverse|power platform", "studio"),
+    (r"copilot studio|agent flow|power automate|power apps|power pages|dataverse|power platform|contact center", "studio"),
     (r"\bfoundry\b|azure ai", "foundry"),
     (r"autopilot|\bscout\b", "autopilots"),
     (r"agent builder|declarative agent", "agent-builder"),
@@ -159,7 +159,7 @@ NEWS_MAX_ROWS = 40
 
 def strip_signal_prefix(title: str) -> str:
     """Drop the Watcher's emoji + 'New:'/'Changed:' prefix from an issue title."""
-    return re.sub(r"^[📡🔄]\s*(New|Changed):\s*", "", title or "").strip()
+    return re.sub(r"^(?:\[intel:[\w-]+\]\s*|[📡🔄]\s*(?:New|Changed):\s*)", "", title or "").strip()
 
 
 def md_cell(text: str, limit: int | None = None) -> str:
