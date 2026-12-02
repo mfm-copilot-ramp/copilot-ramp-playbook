@@ -1,1 +1,80 @@
-[]
+[
+  {
+    "id": "8f7ed88a506377380202",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Power Platform governance and administration: Low-latency alerts and metrics in Monitor",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581785",
+    "summary": "What's changing: Monitor can now check alert rules on business-critical resources every hour instead of once a day. When admins create an alert rule, they can set the Data review period to 1 hour for a supported metric on a specific app, flow or agent. You can edit the Data review period on an alert rule once it has been set. The rule is checked against hourly data and can fire each hour that its threshold is crossed. Admins can also switch the metric chart to an hourly view to see what happened",
+    "published": "Tue, 01 Dec 2026 23:59:32 Z",
+    "published_ts": 1796169572,
+    "content_hash": "b373be96b92d8e9b",
+    "change_type": "new",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  },
+  {
+    "id": "476b8416697cea6a284e",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Power Platform governance and administration: Export Monitor metrics via API or PAC CLI",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581784",
+    "summary": "What's changing: Tenant admins can now export Monitor metrics out of the Power Platform admin center or the Microsoft admin center through a new Power Platform API endpoint or the Power Platform CLI (PAC CLI). The export returns daily metric totals for selected resources in OpenTelemetry (OTLP JSON) format. Admins can store the data in a location they manage and use it to: Keep history beyond Monitor's 30-day window Share insights with operations colleagues who don't have access to Monitor Combi",
+    "published": "Tue, 01 Dec 2026 23:59:32 Z",
+    "published_ts": 1796169572,
+    "content_hash": "221333333262474b",
+    "change_type": "new",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  },
+  {
+    "id": "2d18d98b1f850b24617c",
+    "source": "Microsoft 365 Copilot release notes",
+    "category": "cross-journey",
+    "title": "December 01, 2026",
+    "display_title": "Microsoft 365 Copilot release notes: December 01, 2026",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes#december-01-2026",
+    "summary": "Updates released between November 17, 2026, and December 01, 2026. Microsoft 365 Copilot Planner: Planner Agent chat in Basic Plans [Windows, Web] Introducing built-in Planner Agent chat with natural language Q&A, smart task discovery, and in-plan task management. Details: What changed: Planner now ",
+    "published": "",
+    "content_hash": "5bd5d04447c7d65f",
+    "change_type": "new",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  },
+  {
+    "id": "3897fc1c71862bfc15a1",
+    "source": "Microsoft 365 Copilot release notes",
+    "category": "cross-journey",
+    "title": "December 01, 2026",
+    "display_title": "Microsoft 365 Copilot release notes: December 01, 2026",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes#december-01-2026-1",
+    "summary": "Updates released between November 17, 2026, and December 01, 2026. Microsoft 365 Copilot Planner: Planner Agent chat in Basic Plans [Windows, Web] Introducing built-in Planner Agent chat with natural language Q&A, smart task discovery, and in-plan task management. Details: What changed: Planner now ",
+    "published": "",
+    "content_hash": "125732d68b9293f6",
+    "change_type": "new",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  },
+  {
+    "id": "be3367f1f646788f24dd",
+    "source": "Microsoft 365 Copilot release notes",
+    "category": "cross-journey",
+    "title": "December 01, 2026",
+    "display_title": "Microsoft 365 Copilot release notes: December 01, 2026",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes#december-01-2026-2",
+    "summary": "Updates released between November 17, 2026, and December 01, 2026. Microsoft 365 Copilot Planner: Planner Agent chat in Basic Plans [Windows, Web] Introducing built-in Planner Agent chat with natural language Q&A, smart task discovery, and in-plan task management. Details: What changed: Planner now ",
+    "published": "",
+    "content_hash": "5bd5d04447c7d65f",
+    "change_type": "new",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  },
+  {
+    "id": "382ec9988960eaf2d60e",
+    "source": "GitHub changelog — Copilot app & billing",
+    "category": "autopilots",
+    "title": "Copilot code review billing will default to the organization",
+    "url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+    "summary": "If you haven’t chosen how to bill Copilot code review for members with a Copilot license, those reviews will be billed to your organization starting December 30, 2026. To keep billing unchanged, sele…",
+    "published": "Wed, 25 Nov 2026 22:18:03 +0000",
+    "published_ts": 1795645083,
+    "content_hash": "bc3f8b71d8776974",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-02T11:28:58.301193+00:00"
+  }
+]
