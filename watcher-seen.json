@@ -21,7 +21,7 @@
       "9aa825b5c07d19577927": "1b6301725a640d99",
       "b97a65e8f74bb46a388b": "0a2a7bdf99f5f813"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 18,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -40,7 +40,7 @@
       "237049c13412ef128f32": "b7f70347e2f67159",
       "aeb3a9cdb2f90a87f65e": "cc82de5ddd65bd99"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 8,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -52,7 +52,7 @@
     "seen_items": {
       "73dcb94710920965550d": "08b0fa9fadb973ad",
       "a63ebee365256de42093": "de27e2591cf7a6ec",
-      "8a5f7d3f06dc53902b76": "3dbccfc444d6a817",
+      "8a5f7d3f06dc53902b76": "b0eb8073af241403",
       "b168baf0317a0bc46f52": "009af2932903e883",
       "d11354afdb5e893a8f42": "e4e389470c75b771",
       "8aef8b1e3fe6f359b6fe": "337707ab28f88470",
@@ -96,7 +96,7 @@
       "d690eae032f0ac721c46": "2c7e638a2618a3e4",
       "5e49504850e0689896f8": "b0b7b96b531b44a5",
       "d26373f08a2d9b91b9ba": "83d5effc811ba6ee",
-      "b4f91c9ea2d68c1c09d8": "987a5c797b53acdf",
+      "b4f91c9ea2d68c1c09d8": "236206aed20bf3c0",
       "37d2446b791dfc21526a": "569cbf483696c310",
       "db47f089282578ace3b9": "c0c6079331e694f0",
       "55b674ef9f554c17634f": "6e17849d1865511d",
@@ -165,14 +165,15 @@
       "981411951a39c4ac21e7": "f42ca07b92ce0757",
       "b66001b35ba0543e4fa1": "275dc8731fe4da8f",
       "57ae2fb5d17342404100": "ae94b9c5fe4d419f",
-      "05ca825780b8d2018677": "ffa00e0e3e9da88b"
+      "05ca825780b8d2018677": "ffa00e0e3e9da88b",
+      "1ce40c4a780eed2859de": "88459d883657f8eb"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
-    "item_count": 116,
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
+    "item_count": 117,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": "",
-    "feed_updated": 1796343424
+    "feed_updated": 1796428500
   },
   "Microsoft 365 Copilot release notes": {
     "config_hash": "ac2c937597b28535",
@@ -247,7 +248,7 @@
       "3897fc1c71862bfc15a1": "125732d68b9293f6",
       "be3367f1f646788f24dd": "5bd5d04447c7d65f"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 69,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -259,7 +260,7 @@
       "e53164f83e478be788c7": "0547dce403a7ffe4",
       "5bddd4eac16b72cf9361": "dd5ec8ae5b57c440"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -272,7 +273,7 @@
       "21024c85e5fcae42312a": "b4370f3eef2dacae",
       "d68a1977529ca1d3ab86": "a96596b2ca895ffb"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 3,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -289,7 +290,7 @@
       "82b8a75fbe4d3996c496": "cb8756e72bf8b99c",
       "3b397980421566dce3df": "febfd555479d99cb"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 7,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -311,7 +312,7 @@
       "caa645009e6aac4fe851": "e3b97c6a8308b8f5",
       "2d090d7d959c7ae8ae89": "045e80a67e4668cc"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 12,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -323,7 +324,7 @@
       "3088d6ab293b248fcd2b": "3772e2739090838e",
       "28e7123037565de08717": "aeaf125fc62f8750"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -340,14 +341,15 @@
       "52b5bc84e66010831650": "cf6c9325d78c9e86",
       "09f0dad128ebd28eef32": "113c1cf569004067",
       "382ec9988960eaf2d60e": "bc3f8b71d8776974",
-      "e72bb421a8f03197082e": "00a5c5f7182618f0"
+      "e72bb421a8f03197082e": "00a5c5f7182618f0",
+      "77c4030c23c66196a5bc": "a7efe8fd590cd0c5"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
-    "item_count": 9,
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
+    "item_count": 10,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": "",
-    "feed_updated": 1796417627
+    "feed_updated": 1796426039
   },
   "Copilot Studio — What's new": {
     "config_hash": "53f55ce2b9e55904",
@@ -366,7 +368,7 @@
       "fbe5bd4dc286f8a9d836": "060ebf94c1192696",
       "1a9a95eae34585ae958e": "befbb7fde4b27ca0"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 13,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -377,11 +379,14 @@
     "seen_items": {
       "08dd7cea90f52c300730": "85c37e4c3213fc95",
       "afbb8ad032305484c6e9": "4fa1d67868013d0e",
-      "8053b037488b31691f08": "be168ebcf45efcef",
-      "6145104670ca53a407f0": "5bcf9e746aba8d7d"
+      "8053b037488b31691f08": "049c026aa9991f4e",
+      "6145104670ca53a407f0": "4ba2ca3e83d39566",
+      "be6fb02db542b696bd74": "c124453f46c33afe",
+      "a45c6aa7e6344b15d06c": "d05086d0b8e63906",
+      "022fc9951d8a7821a7c8": "a8d9d7a5783d0132"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
-    "item_count": 4,
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
+    "item_count": 7,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": ""
@@ -399,7 +404,7 @@
       "1e01bb623eef5e1bca19": "adfa81023eabbda5",
       "296f2aeb69c28f244237": "6368942268081575"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 9,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -412,7 +417,7 @@
       "290693a3c87acbc0553a": "efda7f8545477379",
       "45834d243b1022a585ea": "07e45d14543730fc"
     },
-    "last_checked": "2026-12-04T21:17:18.641655+00:00",
+    "last_checked": "2026-12-05T21:02:57.776128+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,
