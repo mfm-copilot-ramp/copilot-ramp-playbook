@@ -21,7 +21,7 @@
       "9aa825b5c07d19577927": "1b6301725a640d99",
       "b97a65e8f74bb46a388b": "0a2a7bdf99f5f813"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 18,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -40,12 +40,12 @@
       "237049c13412ef128f32": "b7f70347e2f67159",
       "aeb3a9cdb2f90a87f65e": "cc82de5ddd65bd99"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 8,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": "",
-    "feed_updated": 1794949064
+    "feed_updated": 1796676404
   },
   "Microsoft 365 Roadmap": {
     "config_hash": "70aa685ed6a45a78",
@@ -98,9 +98,9 @@
       "d26373f08a2d9b91b9ba": "83d5effc811ba6ee",
       "b4f91c9ea2d68c1c09d8": "236206aed20bf3c0",
       "37d2446b791dfc21526a": "569cbf483696c310",
-      "db47f089282578ace3b9": "c0c6079331e694f0",
+      "db47f089282578ace3b9": "500f85b10751f8b6",
       "55b674ef9f554c17634f": "6e17849d1865511d",
-      "871071428723517d839c": "d2d88a7581367d8e",
+      "871071428723517d839c": "acfdd0d705824974",
       "49b3d248d4fa66ca435f": "2ec998f18fc5724c",
       "19a5504f3ebc82f47b3e": "0f94c8dffc8029d6",
       "155b663ffab31738cd2f": "a3b7ad6b369d02e4",
@@ -166,14 +166,16 @@
       "b66001b35ba0543e4fa1": "275dc8731fe4da8f",
       "57ae2fb5d17342404100": "ae94b9c5fe4d419f",
       "05ca825780b8d2018677": "ffa00e0e3e9da88b",
-      "1ce40c4a780eed2859de": "88459d883657f8eb"
+      "1ce40c4a780eed2859de": "88459d883657f8eb",
+      "fa372be2da356b9e8c73": "c660e0c17163530c",
+      "71461be7f1ef003a4ac8": "8b531eb4022815b2"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
-    "item_count": 117,
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
+    "item_count": 119,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": "",
-    "feed_updated": 1796428500
+    "feed_updated": 1796689169
   },
   "Microsoft 365 Copilot release notes": {
     "config_hash": "ac2c937597b28535",
@@ -248,7 +250,7 @@
       "3897fc1c71862bfc15a1": "125732d68b9293f6",
       "be3367f1f646788f24dd": "5bd5d04447c7d65f"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 69,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -260,7 +262,7 @@
       "e53164f83e478be788c7": "0547dce403a7ffe4",
       "5bddd4eac16b72cf9361": "dd5ec8ae5b57c440"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -273,7 +275,7 @@
       "21024c85e5fcae42312a": "b4370f3eef2dacae",
       "d68a1977529ca1d3ab86": "a96596b2ca895ffb"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 3,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -290,7 +292,7 @@
       "82b8a75fbe4d3996c496": "cb8756e72bf8b99c",
       "3b397980421566dce3df": "febfd555479d99cb"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 7,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -312,7 +314,7 @@
       "caa645009e6aac4fe851": "e3b97c6a8308b8f5",
       "2d090d7d959c7ae8ae89": "045e80a67e4668cc"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 12,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -324,7 +326,7 @@
       "3088d6ab293b248fcd2b": "3772e2739090838e",
       "28e7123037565de08717": "aeaf125fc62f8750"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -344,7 +346,7 @@
       "e72bb421a8f03197082e": "00a5c5f7182618f0",
       "77c4030c23c66196a5bc": "a7efe8fd590cd0c5"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 10,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -368,7 +370,7 @@
       "fbe5bd4dc286f8a9d836": "060ebf94c1192696",
       "1a9a95eae34585ae958e": "befbb7fde4b27ca0"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 13,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -385,7 +387,7 @@
       "a45c6aa7e6344b15d06c": "d05086d0b8e63906",
       "022fc9951d8a7821a7c8": "a8d9d7a5783d0132"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 7,
     "hash_version": 3,
     "consecutive_failures": 0,
@@ -404,12 +406,12 @@
       "1e01bb623eef5e1bca19": "adfa81023eabbda5",
       "296f2aeb69c28f244237": "6368942268081575"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 9,
     "hash_version": 3,
     "consecutive_failures": 0,
     "last_error": "",
-    "feed_updated": 1795513690
+    "feed_updated": 1795597496
   },
   "Microsoft Foundry — What's new": {
     "config_hash": "6844db1337fd92b1",
@@ -417,7 +419,7 @@
       "290693a3c87acbc0553a": "efda7f8545477379",
       "45834d243b1022a585ea": "07e45d14543730fc"
     },
-    "last_checked": "2026-12-06T21:01:22.750124+00:00",
+    "last_checked": "2026-12-08T02:42:52.889830+00:00",
     "item_count": 2,
     "hash_version": 3,
     "consecutive_failures": 0,

@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "id": "fa372be2da356b9e8c73",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Contact Center Intelligence: conversational agent builder",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575273",
+    "summary": "The new Contact Center Intelligence Conversational Agent Builder provides an end-to-end experience for creating and managing omnichannel conversational agents across voice and chat. Makers can author, test, evaluate, deploy, and monitor agents through a purpose-built conversational AI experience accessible from both Contact Center Intelligence and Microsoft Copilot Studio. Agents can combine generative AI with structured topics, instructions, knowledge, tools, and actions to automate customer co",
+    "published": "Tue, 08 Dec 2026 00:18:46 Z",
+    "published_ts": 1796689126,
+    "content_hash": "c660e0c17163530c",
+    "change_type": "new",
+    "retrieved_at": "2026-12-08T02:42:52.889830+00:00"
+  },
+  {
+    "id": "71461be7f1ef003a4ac8",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Copilot (Microsoft 365): Dataverse Data Available in Agent Builder Declarative Agents",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=573289",
+    "summary": "Makers can now select Power Apps and Dynamics 365 data as a knowledge data source when creating and editing Declarative Agents built in Agent Builder. GA date: November CY2026 Preview date: September CY2026",
+    "published": "Tue, 08 Dec 2026 00:18:46 Z",
+    "published_ts": 1796689126,
+    "content_hash": "8b531eb4022815b2",
+    "change_type": "new",
+    "retrieved_at": "2026-12-08T02:42:52.889830+00:00"
+  },
+  {
+    "id": "db47f089282578ace3b9",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Copilot Studio: Block the use of maker-provided credentials for authentication",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566997",
+    "summary": "By blocking the use of maker's credentials by AI agents, admins can increase the security and compliance of agents in their organizations: Prevent unauthorized access to sensitive systems or data that the maker's credentials might have access to. Help organizations comply with data protection regulations (such as GDPR or HIPAA) by ensuring only authorized identities are used for data access. Enable IT and security teams to enforce organizational policies around identity and access management. In",
+    "published": "Thu, 02 Jul 2026 23:12:48 Z",
+    "published_ts": 1796671431,
+    "content_hash": "500f85b10751f8b6",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-08T02:42:52.889830+00:00"
+  },
+  {
+    "id": "871071428723517d839c",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Copilot Studio: Enforce safe sharing by detecting credential oversharing",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566873",
+    "summary": "This feature helps organizations reduce security risk by preventing agents and flows from being shared when they rely on unsafe identities, such as maker credentials. By detecting identity oversharing early and enforcing safe‑sharing policies at publish and share time, customers can avoid identity leakage, privilege escalation, and unintended access - while still allowing makers to build and iterate safely within approved guardrails. This item is no longer accurate and is being removed from the ",
+    "published": "Wed, 01 Jul 2026 23:03:18 Z",
+    "published_ts": 1796671431,
+    "content_hash": "acfdd0d705824974",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-08T02:42:52.889830+00:00"
+  }
+]
