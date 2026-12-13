@@ -41,6 +41,7 @@ the matching stage page on the site. These are the "broad set of resources to le
 | **Microsoft 365 (official channel)** | Official M365 product channel — feature walkthroughs and Copilot demos | [YouTube channel](https://www.youtube.com/@microsoft365) |
 | **Copilot Camp** | Hands-on labs to build agents and extensions — from no-code Studio to pro-code, learn by building | [microsoft.github.io/copilot-camp](https://microsoft.github.io/copilot-camp/) |
 | **Generative AI for Beginners** | A free 21-lesson course on the fundamentals behind Copilot and agents — prompts, models, and apps | [github.com/microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) |
+| **Every business needs AI FinOps. Here’s what to look for.** | Subscriptions are easy to budget for. Agents doing multi-step work aren't—and that's the spend leaders need new tools to manage. | [www.linkedin.com/pulse/every-business-needs-ai-fin…](https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/) |
 
 ---
 
