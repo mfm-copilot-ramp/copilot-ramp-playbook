@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "e471f979fa0eafacd3d3",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Copilot (Microsoft 365): Choose the AI model and reasoning effort in SharePoint and OneDrive",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582729",
+    "summary": "Users whose organization has enabled Copilot Credits can choose which AI model Copilot in SharePoint and OneDrive uses, and set how much reasoning effort it applies, from Light to Max. Auto remains the default and is included with Microsoft 365 Copilot; choosing a specific model uses Copilot Credits for that chat. Admins control which model providers are available in their organization. GA date: January CY2027",
+    "published": "Tue, 15 Dec 2026 00:07:57 Z",
+    "published_ts": 1797293277,
+    "content_hash": "197494934a030907",
+    "change_type": "new",
+    "retrieved_at": "2026-12-15T10:26:32.038684+00:00"
+  },
+  {
+    "id": "caa645009e6aac4fe851",
+    "source": "Copilot Cowork — What's new",
+    "category": "cowork",
+    "title": "December 2026",
+    "display_title": "Copilot Cowork — What's new: December 2026",
+    "url": "https://learn.microsoft.com/en-us/copilot/cowork/whats-new#december-2026",
+    "summary": "New features Feature Description Learn more Control local browser actions Cowork can perform web tasks in Microsoft Edge on a user's device, using that user's browser profile and existing sign-ins. An admin can control who can use local browser actions and which sites those actions can access. Manag",
+    "published": "",
+    "content_hash": "57923568b849d664",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-15T10:26:32.038684+00:00"
+  }
+]
