@@ -1,15 +1,41 @@
 [
   {
-    "id": "c95b6f9a20cb8b11c9d2",
+    "id": "5ae7150fd8fcd222dcf5",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Dynamics 365 Finance and Operations cross-app: Access Dynamics 365 ERP apps data in Work IQ",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580466",
+    "summary": "Using Work IQ, users will be able to use Copilot Chat, Cowork and Agents to retrieve data from the most commonly used finance and operations entities. This will provide governed access to critical ERP data and operations through natural language. GA date: January CY2027 Preview date: November CY2026",
+    "published": "Thu, 17 Dec 2026 00:01:09 Z",
+    "published_ts": 1797465669,
+    "content_hash": "950828c6fb783ee0",
+    "change_type": "new",
+    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
+  },
+  {
+    "id": "caa645009e6aac4fe851",
+    "source": "Copilot Cowork — What's new",
+    "category": "cowork",
+    "title": "December 2026",
+    "display_title": "Copilot Cowork — What's new: December 2026",
+    "url": "https://learn.microsoft.com/en-us/copilot/cowork/whats-new#december-2026",
+    "summary": "New features Feature Description Learn more Image-generation hosting and Japan processing Clarified how your organization's OpenAI subprocessor setting determines worldwide image-generation hosting and why neither hosting option currently provides in-country image processing in Japan. Image-generati",
+    "published": "",
+    "content_hash": "e80b8310d79557b3",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
+  },
+  {
+    "id": "060c2c1b72a8baf159ae",
     "source": "GitHub changelog — Copilot app & billing",
     "category": "autopilots",
-    "title": "MCP Apps in the GitHub Copilot app",
-    "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
-    "summary": "You can now use interactive Model Context Protocol (MCP) Apps in the GitHub Copilot app in public preview.",
-    "published": "Wed, 16 Dec 2026 16:50:08 +0000",
-    "published_ts": 1797439808,
-    "content_hash": "f6c6862b47774f62",
+    "title": "GitHub Code Quality checks billing before you enable it",
+    "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
+    "summary": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existi…",
+    "published": "Thu, 17 Dec 2026 16:20:31 +0000",
+    "published_ts": 1797524431,
+    "content_hash": "882c64fad33742b6",
     "change_type": "new",
-    "retrieved_at": "2026-12-16T21:28:22.159836+00:00"
+    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
   }
 ]
