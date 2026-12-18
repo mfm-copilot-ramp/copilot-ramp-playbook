@@ -1,18 +1,5 @@
 [
   {
-    "id": "5ae7150fd8fcd222dcf5",
-    "source": "Microsoft 365 Roadmap",
-    "category": "cross-journey",
-    "title": "Dynamics 365 Finance and Operations cross-app: Access Dynamics 365 ERP apps data in Work IQ",
-    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580466",
-    "summary": "Using Work IQ, users will be able to use Copilot Chat, Cowork and Agents to retrieve data from the most commonly used finance and operations entities. This will provide governed access to critical ERP data and operations through natural language. GA date: January CY2027 Preview date: November CY2026",
-    "published": "Thu, 17 Dec 2026 00:01:09 Z",
-    "published_ts": 1797465669,
-    "content_hash": "950828c6fb783ee0",
-    "change_type": "new",
-    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
-  },
-  {
     "id": "caa645009e6aac4fe851",
     "source": "Copilot Cowork — What's new",
     "category": "cowork",
@@ -21,21 +8,21 @@
     "url": "https://learn.microsoft.com/en-us/copilot/cowork/whats-new#december-2026",
     "summary": "New features Feature Description Learn more Image-generation hosting and Japan processing Clarified how your organization's OpenAI subprocessor setting determines worldwide image-generation hosting and why neither hosting option currently provides in-country image processing in Japan. Image-generati",
     "published": "",
-    "content_hash": "e80b8310d79557b3",
+    "content_hash": "a67b77dd88d60b29",
     "change_type": "changed",
-    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
+    "retrieved_at": "2026-12-18T17:57:01.446154+00:00"
   },
   {
-    "id": "060c2c1b72a8baf159ae",
+    "id": "e26375f4874246e2f256",
     "source": "GitHub changelog — Copilot app & billing",
     "category": "autopilots",
-    "title": "GitHub Code Quality checks billing before you enable it",
-    "url": "https://blog.github.com/changelog/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga/",
-    "summary": "On GitHub Team and GitHub Enterprise Cloud, you now need billing set up for your organization or enterprise to enable GitHub Code Quality on private or internal repositories. This check leaves existi…",
-    "published": "Thu, 17 Dec 2026 16:20:31 +0000",
-    "published_ts": 1797524431,
-    "content_hash": "882c64fad33742b6",
+    "title": "GitHub Copilot app versions now available in the usage metrics API",
+    "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+    "summary": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports.",
+    "published": "Fri, 18 Dec 2026 00:46:43 +0000",
+    "published_ts": 1797554803,
+    "content_hash": "631a5457f621318b",
     "change_type": "new",
-    "retrieved_at": "2026-12-17T18:09:30.964532+00:00"
+    "retrieved_at": "2026-12-18T17:57:01.446154+00:00"
   }
 ]
