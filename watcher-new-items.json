@@ -1,15 +1,41 @@
 [
   {
-    "id": "b1b750f8c33268f3fdf8",
+    "id": "057c9e0c519c22aace1d",
     "source": "Microsoft 365 Roadmap",
     "category": "cross-journey",
-    "title": "Microsoft Copilot (Microsoft 365): Cowork for GCC High",
-    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583099",
-    "summary": "Copilot Cowork makes it easy to delegate work. Describe the outcome you want and Cowork automatically grounds the work in your emails, meetings, messages, files, and data. GA date: January CY2027",
-    "published": "Tue, 22 Dec 2026 00:03:26 Z",
-    "published_ts": 1797897806,
-    "content_hash": "024248fb0d07737d",
+    "title": "SharePoint: AI-powered workflows",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583886",
+    "summary": "Users can create workflows using natural language and combine AI capabilities with existing workflow actions to automate business processes. AI steps can analyze and reason over SharePoint content, and workflows can run automatically based on triggers or schedules. For example, when a new document is uploaded to a SharePoint library, a workflow can review it against business requirements, identify potential issues, and notify the appropriate people. AI steps in workflows consume Copilot Credits.",
+    "published": "Wed, 23 Dec 2026 00:15:15 Z",
+    "published_ts": 1797984915,
+    "content_hash": "38c719c97527c374",
     "change_type": "new",
-    "retrieved_at": "2026-12-22T19:45:38.087511+00:00"
+    "retrieved_at": "2026-12-23T19:24:30.623868+00:00"
+  },
+  {
+    "id": "b685ab9912b12432ea63",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Microsoft Purview: Data Loss Prevention for Microsoft Cowork",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583635",
+    "summary": "Microsoft Purview Data Loss Prevention (DLP) is expanding to Microsoft Cowork, allowing data security admins to use a single policy across Microsoft 365 Copilot and Cowork. This integration helps protect sensitive AI interactions by: Preventing the use of labeled knowledge sources Blocking prompts that contain supported sensitive information types Restricting sensitive prompts from being sent to Bing for web search GA date: January CY2027",
+    "published": "Wed, 23 Dec 2026 00:15:15 Z",
+    "published_ts": 1797984915,
+    "content_hash": "5cf6368f002cce0c",
+    "change_type": "new",
+    "retrieved_at": "2026-12-23T19:24:30.623868+00:00"
+  },
+  {
+    "id": "640be12a2dbab45d2553",
+    "source": "Microsoft 365 Roadmap",
+    "category": "cross-journey",
+    "title": "Dynamics 365 Sales: Customer Context",
+    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577899",
+    "summary": "Sellers and service reps lose time piecing together a customer picture from tabs, records, and reports, and still miss the signals that matter. Account and Contact 360 delivers one AI-powered view of every account and contact, with relationship, engagement, and opportunity insights and recommended next steps. It works wherever people work: in Dynamics 365 Sales and Customer Service, and in Microsoft 365 through the Sales and Service agents and Cowork. Admins tailor insights to their own data and",
+    "published": "Tue, 17 Nov 2026 22:45:29 Z",
+    "published_ts": 1797985278,
+    "content_hash": "7ba7581be3e10691",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-23T19:24:30.623868+00:00"
   }
 ]
