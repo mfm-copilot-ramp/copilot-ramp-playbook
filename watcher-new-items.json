@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "caa645009e6aac4fe851",
+    "source": "Copilot Cowork — What's new",
+    "category": "cowork",
+    "title": "December 2026",
+    "display_title": "Copilot Cowork — What's new: December 2026",
+    "url": "https://learn.microsoft.com/en-us/copilot/cowork/whats-new#december-2026",
+    "summary": "New features Feature Description Learn more Claude Opus 5.6 model Opus 5.6 is available in the model selector for complex, high stakes work. Choose a model for Cowork Claude Sonnet 5.6 model Sonnet 5.6 is available in the model selector as the efficient choice for everyday tasks. Choose a model for ",
+    "published": "",
+    "content_hash": "dc010ed6da3424e9",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-25T19:07:58.779021+00:00"
+  },
+  {
+    "id": "059738b3439172c787cd",
+    "source": "Copilot Cowork — What's new",
+    "category": "cowork",
+    "title": "November 2026",
+    "display_title": "Copilot Cowork — What's new: November 2026",
+    "url": "https://learn.microsoft.com/en-us/copilot/cowork/whats-new#november-2026",
+    "summary": "New features Feature Description Learn more Auto model chooser Best model for the task. Includes Fast option for quicker responses. When to use Auto GPT 6.2 Sol model Intelligent and efficient for hard work. Includes Fast option for quicker responses. Choose a model for Cowork GPT 6.2 Astra model La",
+    "published": "",
+    "content_hash": "1c35f8b6a3e4ebae",
+    "change_type": "changed",
+    "retrieved_at": "2026-12-25T19:07:58.779021+00:00"
+  }
+]
