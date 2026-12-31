@@ -1,15 +1,1 @@
-[
-  {
-    "id": "f6086da922c6862b9d57",
-    "source": "Microsoft 365 Roadmap",
-    "category": "cross-journey",
-    "title": "Copilot Studio: Agent triggers for GCCHigh",
-    "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583883",
-    "summary": "Triggers let agents respond to events or run on a schedule instead of waiting for someone to start a conversation. They can follow up on a new request, respond to a business update, or handle recurring tasks. This helps teams reduce manual effort, act sooner, and keep work moving. More info: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger GA date: February CY2027",
-    "published": "Wed, 30 Dec 2026 00:00:14 Z",
-    "published_ts": 1798588814,
-    "content_hash": "78a0f18e0ad8721c",
-    "change_type": "new",
-    "retrieved_at": "2026-12-30T19:59:23.975730+00:00"
-  }
-]
+[]
